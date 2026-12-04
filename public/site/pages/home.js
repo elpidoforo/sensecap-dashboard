@@ -97,14 +97,13 @@
         { id: 'explore', ic: 'search', n: T('Explore data', 'Εξερεύνηση'), v: () => P.two(), f: () => T('Our sensor against the official station', 'Ο αισθητήρας μας απέναντι στον επίσημο σταθμό'), sch: 1 },
         { id: 'library', ic: 'db', n: T('Library', 'Βιβλιοθήκη'), v: () => P.tabs(), f: () => T('Handbook, guides, sources, glossary', 'Εγχειρίδιο, οδηγοί, πηγές, γλωσσάρι'), sch: 1 },
         { id: 'research', ic: 'search', n: T('Research', 'Έρευνα'), v: () => P.search(), f: () => T('One box for archive, handbook and Met pages', 'Ένα πλαίσιο για αρχείο, εγχειρίδιο και σελίδες Μετεωρολογικής'), sch: 1 }] },
-    { c: '#4CCBEA', n: T('The picture', 'Η εικόνα'), d: T('What is happening now: the city board, Cyprus in 3D and every layer we hold stacked over the island.', 'Τι συμβαίνει τώρα: ο πίνακας της πόλης, η Κύπρος σε 3D και κάθε στρώμα που κρατάμε, στοιβαγμένο πάνω από το νησί.'), s: T('What is happening now', 'Τι συμβαίνει τώρα'), tags: ['live', 'arch'],
+    { c: '#4CCBEA', n: T('The picture', 'Η εικόνα'), d: T('What is happening now: the city board and every layer we hold, stacked over the island in 3D.', 'Τι συμβαίνει τώρα: ο πίνακας της πόλης και κάθε στρώμα που κρατάμε, στοιβαγμένο πάνω από το νησί σε 3D.'), s: T('What is happening now', 'Τι συμβαίνει τώρα'), tags: ['live', 'arch'],
       bigs: [
         () => [String((window.ISLAND && ISLAND.schools || []).length), T('school sites', 'σχολεία')],
         (S) => { const n = vehiclesOf(S); return n == null ? null : [String(n), T('vehicles on the road', 'οχήματα στον δρόμο')]; },
         () => [String((window.ISLAND && ISLAND.stations || []).length), T('Met Office stations on the map', 'σταθμοί Μετεωρολογικής στον χάρτη')]],
       tiles: [
         { id: 'board', ic: 'board', n: T('City board', 'Πίνακας πόλης'), v: (S) => { const mx = Math.max(1, ...SCH.map((s) => (S.live && S.live[s.id] ? S.live[s.id].total : 0))); return P.columns(SCH.map((s) => { const i = S.live && S.live[s.id]; return i && i.total ? Math.max(0.15, i.on / mx) : 0.1; })); }, f: (S) => { const d = devOn(S); return d ? T(d.on + ' of ' + d.total + ' sensors online, a column at each school', d.on + ' από ' + d.total + ' αισθητήρες ενεργοί, μια στήλη σε κάθε σχολείο') : T('A light column at each school', 'Μια στήλη φωτός σε κάθε σχολείο'); } },
-        { id: 'city3d', ic: 'globe', n: T('Cyprus 3D', 'Κύπρος 3D'), v: () => P.island(), f: () => T('Turn the island, switch layers', 'Γυρίστε το νησί, αλλάξτε επίπεδα') },
         { id: 'stack', ic: 'layers', n: T('The data stack in 3D', 'Η στοίβα δεδομένων σε 3D'), v: () => P.island(), f: () => T('Every layer, with its source and its age', 'Κάθε στρώμα, με την πηγή και την ηλικία του') },
         { id: 'vortex', ic: 'db', n: T('Data Vortex', 'Data Vortex'), v: () => P.stack(), f: () => T('Every record as one sphere, by data set', 'Κάθε εγγραφή ως σφαίρα, ανά σύνολο δεδομένων') },
         { id: 'wall', ic: 'db', n: T('Data Wall', 'Data Wall'), v: () => P.stack(), f: () => T('Records, freshness, sources and permits on one wall', 'Εγγραφές, φρεσκάδα, πηγές και άδειες σε έναν τοίχο') },
@@ -158,11 +157,11 @@
   const isTeacher = () => Boolean(SC.me && (SC.me.role === 'teacher' || SC.me.role === 'admin'));
 
   const TOUR_LABEL = {
-    city3d: T('Cyprus 3D', 'Κύπρος 3D'), board: T('City board', 'Πίνακας πόλης'), weather: T('Met Office record', 'Μετεωρολογικό αρχείο'),
+    board: T('City board', 'Πίνακας πόλης'), weather: T('Met Office record', 'Μετεωρολογικό αρχείο'),
     explore: T('Explore data', 'Εξερεύνηση'), council: T('Council room', 'Αίθουσα συμβουλίου'), map: T('Live map', 'Ζωντανός χάρτης'), ask: T('Ask', 'Ρωτήστε'),
   };
   // the same six steps as the Tour mode switch in the menu (the shell decides: Council room, or Live map until that page exists)
-  const tourIds = () => (SC.tourSteps ? SC.tourSteps() : ['city3d', 'board', 'weather', 'explore', 'stack', 'ask']);
+  const tourIds = () => (SC.tourSteps ? SC.tourSteps() : ['board', 'weather', 'explore', 'stack', 'ask']);
 
   const TAGS = [
     ['live', T('LIVE', 'ΖΩΝΤΑΝΟ'), T('read from the sensors and the Met Office as it arrives', 'διαβάζεται από τους αισθητήρες και τη Μετεωρολογική μόλις φτάνει')],

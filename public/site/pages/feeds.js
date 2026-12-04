@@ -17,7 +17,7 @@
   /* Pages that really read each source (checked in the page code), so the "what stops" note is not guesswork. */
   const PG = {
     board: ['#/board', T('City board', 'Πίνακας πόλης')], vehicles: ['#/vehicles', T('Vehicles', 'Οχήματα')], map: ['#/map', T('Live map', 'Ζωντανός χάρτης')],
-    city3d: ['#/city3d', T('Cyprus 3D', 'Κύπρος 3D')], explore: ['#/explore', T('Explore data', 'Εξερεύνηση')], schools: ['#/schools', T('Schools and teams', 'Σχολεία και ομάδες')],
+    explore: ['#/explore', T('Explore data', 'Εξερεύνηση')], schools: ['#/schools', T('Schools and teams', 'Σχολεία και ομάδες')],
     alerts: ['#/alerts', T('Alerts', 'Ειδοποιήσεις')], weather: ['#/weather', T('Met Office record', 'Μετεωρολογικό αρχείο')], warnings: ['#/' + warnId(), T('Warnings watch', 'Παρακολούθηση προειδοποιήσεων')],
     ask: ['#/ask', T('Ask', 'Ρωτήστε')], aircraft: ['#/aircraft', T('Aeroplanes over Cyprus', 'Αεροπλάνα πάνω από την Κύπρο')], archive: ['#/archive', T('Data archive', 'Αρχείο δεδομένων')],
   };
@@ -25,8 +25,8 @@
     sensecap: {
       name: T('SenseCAP sensors', 'Αισθητήρες SenseCAP'),
       what: T('Our own sensors on buses, cars and in classrooms. This is measured data.', 'Οι δικοί μας αισθητήρες σε λεωφορεία, αυτοκίνητα και αίθουσες. Είναι μετρημένα δεδομένα.'),
-      uses: ['board', 'vehicles', 'city3d', 'explore', 'schools', 'alerts', 'ask'],
-      stops: T('New readings from the school sensors stop arriving. The City board, Vehicles, Live map, Cyprus 3D, Explore data, Schools and Alerts show no new numbers, and Ask cannot read live values.', 'Σταματούν να έρχονται νέες μετρήσεις από τους αισθητήρες των σχολείων. Ο Πίνακας πόλης, τα Οχήματα, ο Ζωντανός χάρτης, η Κύπρος 3D, η Εξερεύνηση, τα Σχολεία και οι Ειδοποιήσεις δεν δείχνουν νέους αριθμούς, και το Ρωτήστε δεν μπορεί να διαβάσει ζωντανές τιμές.'),
+      uses: ['board', 'vehicles', 'explore', 'schools', 'alerts', 'ask'],
+      stops: T('New readings from the school sensors stop arriving. The City board, Vehicles, Live map, Explore data, Schools and Alerts show no new numbers, and Ask cannot read live values.', 'Σταματούν να έρχονται νέες μετρήσεις από τους αισθητήρες των σχολείων. Ο Πίνακας πόλης, τα Οχήματα, ο Ζωντανός χάρτης, η Εξερεύνηση, τα Σχολεία και οι Ειδοποιήσεις δεν δείχνουν νέους αριθμούς, και το Ρωτήστε δεν μπορεί να διαβάσει ζωντανές τιμές.'),
     },
     dom: {
       name: T('Cyprus Met Office', 'Μετεωρολογική Υπηρεσία Κύπρου'),

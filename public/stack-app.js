@@ -143,11 +143,13 @@ const cssScale = (sc) => 'linear-gradient(90deg,' + sc.st.map((s) => `rgb(${s[1]
 function hatch(x, colour) { x.save(); x.strokeStyle = colour; x.globalAlpha = .16; x.lineWidth = 1; x.beginPath();
   for (let k = -LH; k < LW; k += 16) { x.moveTo(k, LH); x.lineTo(k + LH, 0); } x.stroke(); x.restore(); }
 function pill(x, text, colour, cy, cx) {
-  const fs = mobile ? 11 : 14, mx = cx == null ? ICX : cx; x.save(); x.font = `800 ${fs}px ui-monospace, Menlo, monospace`;
-  const w = Math.min(LW - 8, x.measureText(text).width + 22), h = fs + 14, x0 = Math.max(4, Math.min(LW - w - 4, mx - w / 2)), y0 = (cy == null ? ICY : cy) - h / 2;
-  x.fillStyle = 'rgba(4,10,18,.9)'; x.strokeStyle = colour; x.lineWidth = 1.2;
-  x.beginPath(); if (x.roundRect) x.roundRect(x0, y0, w, h, 7); else x.rect(x0, y0, w, h); x.fill(); x.stroke();
-  x.fillStyle = colour; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, x0 + w / 2, y0 + h / 2 + .5, w - 12); x.restore(); }
+  const fs = (mobile ? 11 : 14) * ZF, mx = cx == null ? ICX : cx; x.save(); x.font = `800 ${fs.toFixed(2)}px ui-monospace, Menlo, monospace`;
+  const w = Math.min(LW - 8, x.measureText(text).width + 22 * ZF), h = fs + 14 * ZF, x0 = Math.max(4, Math.min(LW - w - 4, mx - w / 2)); let y0 = (cy == null ? ICY : cy) - h / 2;
+  for (let i = 0; i < 14 && lbHit(x0, y0, w, h); i++) y0 += h * .55;   /* a notice moves down until it covers no word already on the sheet */
+  claim(x0, y0, w, h);
+  x.fillStyle = 'rgba(4,10,18,.9)'; x.strokeStyle = colour; x.lineWidth = 1.2 * ZF;
+  x.beginPath(); if (x.roundRect) x.roundRect(x0, y0, w, h, 7 * ZF); else x.rect(x0, y0, w, h); x.fill(); x.stroke();
+  x.fillStyle = colour; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, x0 + w / 2, y0 + h / 2 + .5, w - 12 * ZF); x.restore(); }
 const DRAWN_WORDS = () => T('EXAMPLE DRAWING · NO LIVE DATA YET', 'ΣΧΕΔΙΟ-ΠΑΡΑΔΕΙΓΜΑ · ΧΩΡΙΣ ΖΩΝΤΑΝΑ ΔΕΔΟΜΕΝΑ ΑΚΟΜΗ');
 // a sheet with no feed keeps its drawing, but faded and striped, with the words across it
 function stampDrawn(c, colour) { const x = c.getContext('2d');
@@ -194,8 +196,28 @@ function frameOf(ctx, f, colour) { if (!f) return; ctx.save(); ctx.globalComposi
   ctx.strokeRect(f.x0 + .5, f.y0 + .5, f.w - 1, f.h - 1); ctx.restore(); }
 function gridDots(ctx, pts, colour) { ctx.fillStyle = colour;
   (pts || []).forEach((p) => { const [x, y] = pxOf(p.lng, p.lat); ctx.fillRect(x - 1, y - 1, 2, 2); }); }
-const tinyText = (c, text, x, y, size) => { c.font = `700 ${size || (mobile ? 9 : 10)}px ui-monospace, Menlo, monospace`; c.lineWidth = 2.4; c.strokeStyle = 'rgba(2,6,12,.9)';
-  c.strokeText(text, x, y); c.fillStyle = '#f3f8fd'; c.fillText(text, x, y); };
+/* Words that never sit on one another, and stay readable at any zoom. One paint pass keeps the boxes of the words it has
+   placed (LB). A new label tries its own place, then one line up or down, then the other side of its mark, then further
+   away with a thin leader back to where it belongs; if every place is taken it is left out and counted (LBhid), and the
+   page says how many are waiting for a closer look. ZF is how much smaller words are written in a close-up picture: that
+   picture is far finer, so they still read larger on the screen, and more of them find room. */
+let ZF = 1, LB = [], LBhid = 0;
+const lbHit = (x, y, w, h) => { for (let i = 0; i < LB.length; i++) { const b = LB[i]; if (x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]) return true; } return false; };
+const claim = (x, y, w, h) => { LB.push([x, y, w, h]); };
+const LB_TRY = [[0, 0, 0], [0, -1, 0], [0, 1, 0], [-1, 0, 0], [0, -2, 1], [0, 2, 1], [-1, -1, 1], [-1, 1, 1], [0, -3, 1], [0, 3, 1], [-1, -2, 1], [-1, 2, 1]];   // [side, lines up or down, leader]
+const tinyText = (c, text, x, y, size) => {
+  text = String(text == null ? '' : text).trim(); if (!text) return true;
+  const fs = (size || (mobile ? 9 : 10)) * ZF, pad = 1.6 * ZF;
+  c.save(); c.font = `700 ${fs.toFixed(2)}px ui-monospace, Menlo, monospace`;
+  const w = c.measureText(text).width, h = fs * 1.22, al = c.textAlign, bl = c.textBaseline;
+  const left = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, top = bl === 'middle' ? y - h / 2 : bl === 'top' || bl === 'hanging' ? y : y - fs * .86;
+  for (let i = 0; i < LB_TRY.length; i++) { const k = LB_TRY[i], dx = k[0] * (w + fs * 2.2), dy = k[1] * h;
+    if (lbHit(left + dx - pad, top + dy - pad, w + pad * 2, h + pad * 2)) continue;
+    claim(left + dx - pad, top + dy - pad, w + pad * 2, h + pad * 2);
+    if (k[2]) { c.strokeStyle = 'rgba(243,248,253,.5)'; c.lineWidth = .7 * ZF; c.beginPath(); c.moveTo(left - fs * .5, top + h / 2); c.lineTo(dx < 0 ? left + dx + w : left + dx, top + dy + h / 2); c.stroke(); }
+    c.lineWidth = 2.4 * ZF; c.lineJoin = 'round'; c.strokeStyle = 'rgba(2,6,12,.9)'; c.strokeText(text, x + dx, y + dy); c.fillStyle = '#f3f8fd'; c.fillText(text, x + dx, y + dy);
+    c.restore(); return true; }
+  c.restore(); LBhid++; return false; };
 
 /* ---- the land around Cyprus, from the server's elevation grid: land wherever the grid is above sea level ---- */
 // Cyprus itself always comes from its own detailed outline. The neighbours come from GET /api/terrain (about 12 km
@@ -259,8 +281,10 @@ function regionLabels(c) {
     c.textAlign = p.align; c.font = `${p.land ? '700' : 'italic 600'} ${Math.round(15 * U)}px Inter, "Segoe UI", system-ui, sans-serif`;
     c.lineWidth = 3; c.strokeStyle = 'rgba(2,6,12,.8)'; c.strokeText(TT(p.t), x, y);
     c.fillStyle = p.land ? 'rgba(206,220,232,.86)' : 'rgba(140,190,226,.78)'; c.fillText(TT(p.t), x, y);
+    { const w = c.measureText(TT(p.t)).width; claim(p.align === 'right' ? x - w : p.align === 'center' ? x - w / 2 : x, y - 10 * U, w, 20 * U); }
     if (p.land && terrain && terrain.kind === 'demo') { c.font = `700 ${Math.round(9.5 * U)}px ui-monospace, Menlo, monospace`;
-      c.strokeText(DEMO_COAST(), x, y + 15 * U); c.fillStyle = '#F2A56B'; c.fillText(DEMO_COAST(), x, y + 15 * U); } });
+      c.strokeText(DEMO_COAST(), x, y + 15 * U); c.fillStyle = '#F2A56B'; c.fillText(DEMO_COAST(), x, y + 15 * U);
+      { const w = c.measureText(DEMO_COAST()).width; claim(p.align === 'right' ? x - w : p.align === 'center' ? x - w / 2 : x, y + 9 * U, w, 12 * U); } } });
   c.restore();
 }
 
@@ -710,7 +734,7 @@ function replayClock(c, colour, text) { c.save(); c.font = mono(11, 800); c.text
   c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 9 * U, w, 18 * U, 6 * U); else c.rect(x - w / 2, y - 9 * U, w, 18 * U); c.fill(); c.stroke();
   c.fillStyle = colour; c.fillText(text, x, y + .5); c.restore(); }
 // a reference mark drawn on the sheet itself, so a size can be read without the key
-function refNote(c, x, y, text) { c.save(); c.font = mono(8, 700); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineWidth = 2.2; c.strokeStyle = 'rgba(2,6,12,.9)'; c.strokeText(text, x, y); c.fillStyle = '#cfe0f0'; c.fillText(text, x, y); c.restore(); }
+function refNote(c, x, y, text) { c.save(); c.font = mono(8, 700); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineWidth = 2.2; c.strokeStyle = 'rgba(2,6,12,.9)'; c.strokeText(text, x, y); c.fillStyle = '#cfe0f0'; c.fillText(text, x, y); claim(x, y - 5 * U, c.measureText(text).width, 10 * U); c.restore(); }
 
 /* ---- residents and their age: the census of 1 October 2021. Nothing here moves after the sheet has opened. ---- */
 const levelOf = (l, p) => (l.mode === 'districts' ? p.districts : p.features).filter(ok2);
@@ -1320,8 +1344,8 @@ const ISLE = (() => { const a = p3(ISLAND_BOX.lng0, ISLAND_BOX.lat1, 0), b = p3(
   scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#bcd6f2', size: 18, sizeAttenuation: true, transparent: true, opacity: .75 })));
 }
 function label(text, sub, colour, size) {
-  const c = document.createElement('canvas'); c.width = 620; c.height = 150;
-  const x = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = 1240; c.height = 300;
+  const x = c.getContext('2d'); x.scale(2, 2);
   x.font = '800 40px ui-monospace, Menlo, monospace'; x.fillStyle = colour; x.textBaseline = 'top';
   x.fillText(text.toUpperCase(), 10, 14);
   x.font = '600 27px ui-monospace, Menlo, monospace'; x.fillStyle = 'rgba(176,200,225,.72)';
@@ -1349,7 +1373,7 @@ const winPlace = (mesh, w, y) => mesh.position.set(((w.x0 + w.w / 2) / LW - .5) 
 function setWin(s, rect) {
   const w = winOf(rect), o = s.win;
   if (o && o.x0 === w.x0 && o.y0 === w.y0 && o.w === w.w && o.h === w.h) return;
-  s.win = w;
+  dropDetail(s); s.win = w;
   if (s.layer.ctx) { s.layer.ctx.canvas.width = w.w * s.res; s.layer.ctx.canvas.height = w.h * s.res; s.layer.base = null; }
   s.mesh.geometry.dispose(); s.mesh.geometry = winGeo(w); winPlace(s.mesh, w, s.y);
   s.tex.dispose(); s.tex.needsUpdate = true; touch(s.layer.id);       // a picture of a new size needs a new texture
@@ -1395,6 +1419,83 @@ function ensure(s) {
   const tex = new THREE.CanvasTexture(made); tex.minFilter = THREE.LinearFilter; tex.anisotropy = 4;
   s.tex.dispose(); s.tex = tex; s.mesh.material.map = tex; s.mesh.material.needsUpdate = true;
 }
+/* ---- sharp at any zoom ----
+   A sheet's picture covers its whole window at one fineness, so a close look used to enlarge the same pixels. When the
+   camera comes to rest close to a sheet, the part in view is painted again into a second picture as fine as the screen,
+   and the first picture keeps only the frame around it (the two never lie on top of each other, so nothing is blended
+   twice). The DETAIL_N sheets nearest the eye get one. Phones keep the light version. */
+const MAXTEX = renderer.capabilities.maxTextureSize || 4096;
+const DETAIL_N = 3, DETAIL_CAP = mobile || Q.get('detail') === '0' ? 0 : Math.min(MAXTEX, PLAIN ? 2048 : 4096), DETAIL_SOLO = DETAIL_CAP ? Math.min(MAXTEX, PLAIN ? 2048 : 6144) : 0, DETAIL_MOVING = 2560;
+const _rc = new THREE.Raycaster(), _c0 = new THREE.Vector2(0, 0), _pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), _hit = new THREE.Vector3();
+// the part of a sheet in view, in sheet pixels, and how fine a picture of it has to be to match the screen
+function viewOn(s, cap) {
+  _pl.constant = -s.y; _rc.setFromCamera(_c0, camera);
+  if (!_rc.ray.intersectPlane(_pl, _hit)) return null;
+  const d = camera.position.distanceTo(_hit), hW = 2 * d * Math.tan(camera.fov * Math.PI / 360), cssH = canvas.clientHeight || innerHeight, dpr = renderer.getPixelRatio();
+  const D = cssH / hW * SW / LW;                                       // screen pixels (CSS) for one sheet pixel, at the middle of the view
+  if (D * dpr < s.res * 1.25) return null;                             // the ordinary picture is fine enough
+  const half = Math.max(hW * camera.aspect, hW) * .675 * LW / SW, cx = (_hit.x / SW + .5) * LW, cy = (_hit.z / SH + .5) * LH, w = s.win;
+  const x0 = Math.max(w.x0, Math.floor(cx - half)), y0 = Math.max(w.y0, Math.floor(cy - half)), x1 = Math.min(w.x0 + w.w, Math.ceil(cx + half)), y1 = Math.min(w.y0 + w.h, Math.ceil(cy + half));
+  if (x1 - x0 < 4 || y1 - y0 < 4) return null;
+  const res = Math.min(D * dpr, cap / Math.max(x1 - x0, y1 - y0));
+  if (res < s.res * 1.25) return null;
+  return { x0, y0, w: x1 - x0, h: y1 - y0, res, D: res / dpr };
+}
+// a rectangle of a sheet's window, or the window with a rectangle cut out of it, in the mesh's own flat coordinates
+function partGeo(w, quads) {
+  const W = w.w / LW * SW, H = w.h / LH * SH, P = [], UV = [], IX = [];
+  quads.forEach(([u0, v0, u1, v1, own]) => { if (u1 - u0 <= 0 || v1 - v0 <= 0) return; const n = P.length / 3;
+    [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(([u, v]) => { P.push((u - .5) * W, (.5 - v) * H, 0); if (own) UV.push((u - u0) / (u1 - u0), 1 - (v - v0) / (v1 - v0)); else UV.push(u, 1 - v); });
+    IX.push(n, n + 3, n + 1, n + 1, n + 3, n + 2); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(IX); return g;
+}
+function dropDetail(s) { const d = s.d; if (!d) return; s.d = null;
+  s.group.remove(d.mesh); d.mesh.geometry.dispose(); d.mesh.material.dispose(); if (d.tex) d.tex.dispose(); d.cv.width = d.cv.height = 2;
+  s.mesh.geometry.dispose(); s.mesh.geometry = winGeo(s.win); }
+function makeDetail(s, v) {
+  let d = s.d;
+  if (!d) { const cv = document.createElement('canvas'), m = s.mesh.material; d = s.d = { cv, ctx: cv.getContext('2d', CPU2D), tex: null, base: null, baseFor: null, hid: 0 };
+    d.mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: m.depthWrite, opacity: m.opacity, blending: m.blending }));
+    d.mesh.rotation.x = -Math.PI / 2; s.group.add(d.mesh); }
+  const cw = Math.max(2, Math.round(v.w * v.res)), ch = Math.max(2, Math.round(v.h * v.res));
+  if (d.cv.width !== cw || d.cv.height !== ch || !d.tex) { d.cv.width = cw; d.cv.height = ch; if (d.tex) d.tex.dispose();
+    d.tex = new THREE.CanvasTexture(d.cv); d.tex.minFilter = THREE.LinearFilter; d.tex.anisotropy = 4; d.mesh.material.map = d.tex; d.mesh.material.needsUpdate = true; }
+  d.win = v; d.rx = cw / v.w; d.ry = ch / v.h; d.base = null; d.zf = v.D <= 2 ? 1 : 2 * Math.pow(v.D / 2, .25) / v.D;
+  const w = s.win, ax = (v.x0 - w.x0) / w.w, bx = (v.x0 + v.w - w.x0) / w.w, ay = (v.y0 - w.y0) / w.h, by = (v.y0 + v.h - w.y0) / w.h;
+  d.mesh.position.copy(s.mesh.position);                                // the same place as the sheet, so the two are sorted as one when drawn
+  d.mesh.geometry.dispose(); d.mesh.geometry = partGeo(w, [[ax, ay, bx, by, true]]);
+  s.mesh.geometry.dispose(); s.mesh.geometry = partGeo(w, [[0, 0, 1, ay], [0, by, 1, 1], [0, ay, ax, by], [bx, ay, 1, by]]);
+  d.dirty = true;
+}
+function paintDetail(s, t, anim) { const l = s.layer, d = s.d, v = d.win;
+  if (d.baseFor !== l.base) d.base = null;                             // what the sheet keeps between frames was thrown away (new data): so is the close-up's
+  const keep = l.base; l.base = d.base; LB = []; LBhid = 0; ZF = d.zf;
+  d.ctx.setTransform(d.rx, 0, 0, d.ry, -v.x0 * d.rx, -v.y0 * d.ry);
+  try { l.paint(d.ctx, t, anim, 0); } finally { d.base = l.base; l.base = keep; d.baseFor = keep; ZF = 1; }
+  d.hid = LBhid; d.dirty = false; d.tex.needsUpdate = true; }
+let detailDue = true, detailRest = 0; const _cam = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+function refreshDetail() {
+  const cand = [];
+  sheets.forEach((s) => { const l = s.layer;
+    if (!(s.on && s.built && l.paint && l.ctx)) { dropDetail(s); return; }
+    const cap = Math.min(soloId === l.id ? DETAIL_SOLO : DETAIL_CAP, l.beat && movesNow(l) ? DETAIL_MOVING : 1e9), v = viewOn(s, cap);
+    if (v) cand.push([s, v]); else dropDetail(s); });
+  cand.sort((a, b) => b[1].D - a[1].D);
+  cand.forEach(([s, v], i) => { if (i >= DETAIL_N) { dropDetail(s); return; }
+    const o = s.d && s.d.win; if (o && o.x0 === v.x0 && o.y0 === v.y0 && o.w === v.w && o.h === v.h && Math.abs(o.res - v.res) < .02 * v.res) return;
+    makeDetail(s, v); });
+}
+function detailStep(t) {
+  if (!DETAIL_CAP) return;
+  const p = camera.position, g = controls.target, on = sheets.reduce((n, s) => n + (s.on ? 1 : 0), 0), now = [p.x, p.y, p.z, g.x, g.y, g.z, innerWidth, innerHeight, on * 100 + (soloId ? LAYERS.findIndex((l) => l.id === soloId) + 1 : 0)];
+  let same = true; for (let i = 0; i < 9; i++) if (Math.abs(now[i] - _cam[i]) > .02) { same = false; _cam[i] = now[i]; }
+  if (!same) { detailRest = t; detailDue = true; return; }
+  if (detailDue && !fly && t - detailRest > .22) { detailDue = false; refreshDetail(); }
+}
+window.__detail = () => sheets.filter((s) => s.d).map((s) => ({ id: s.layer.id, w: s.d.cv.width, h: s.d.cv.height, res: +s.d.win.res.toFixed(2), zf: +s.d.zf.toFixed(3), hidden: s.d.hid }));
+// for the checks: read one sheet on its own, and stand the camera over a place at a given distance
+window.__solo = (id) => { if (soloId !== id) setSolo(id); };
+window.__look = (lng, lat, dist, id) => { const y = sheetOf[id] ? sheetOf[id].y : 0, p = p3(lng, lat, y); fly = null; controls.target.copy(p); camera.position.set(p.x, y + dist * .82, p.z + dist * .57); controls.update(); };
 const yOf = (id) => sheetOf[id].y;
 const ISLAND_Y = yOf('island');
 // the line of small print under a sheet's name in the scene: its source, or what it is showing now
@@ -1997,6 +2098,11 @@ const PROF = Q.get('prof') === '1' ? (window.__prof = { paint: {}, render: 0, fr
 // On a slow machine (software drawing, an old tablet) the moving sheets are repainted less often, so the camera stays
 // smooth: the pace is measured every 8 frames. The pictures show the same things, only refreshed at a calmer rate.
 let slow = 1, slowAcc = 0;
+const lbNote = document.getElementById('lbnote'); let lbShown = -1;
+function waitingNote() { if (!lbNote) return;
+  const s = soloId ? sheetOf[soloId] : null, n = !s || !s.on ? 0 : s.d ? s.d.hid : (s.layer.hid || 0);
+  if (n === lbShown) return; lbShown = n; lbNote.hidden = !n;
+  if (n) lbNote.textContent = T(n === 1 ? '1 LABEL IS WAITING FOR ROOM · ZOOM IN TO READ IT' : n + ' LABELS ARE WAITING FOR ROOM · ZOOM IN TO READ THEM', n === 1 ? '1 ΕΤΙΚΕΤΑ ΠΕΡΙΜΕΝΕΙ ΧΩΡΟ · ΚΑΝΕ ΜΕΓΕΘΥΝΣΗ ΓΙΑ ΝΑ ΤΗ ΔΙΑΒΑΣΕΙΣ' : n + ' ΕΤΙΚΕΤΕΣ ΠΕΡΙΜΕΝΟΥΝ ΧΩΡΟ · ΚΑΝΕ ΜΕΓΕΘΥΝΣΗ ΓΙΑ ΝΑ ΤΙΣ ΔΙΑΒΑΣΕΙΣ'); }
 function tick() {
   const dt = clock.getDelta(), t = clock.getElapsedTime();
   slowAcc += dt; if (frame % 8 === 7) { const avg = slowAcc / 8; slow = avg > .09 ? 3 : avg > .04 ? 2 : 1; slowAcc = 0; }
@@ -2005,10 +2111,12 @@ function tick() {
   // sheet is left alone and catches up when it is shown again.
   for (let i = 0; i < sheets.length; i++) { const s = sheets[i], l = s.layer;
     if (!l.paint || !s.on) continue;
-    if (!(need[l.id] || (anim && l.beat && movesNow(l) && (frame + i) % (l.beat * slow) === 0))) continue;
+    if (!(need[l.id] || (anim && l.beat && movesNow(l) && (frame + i) % (l.beat * slow) === 0))) { if (s.d && s.d.dirty && l.ctx) paintDetail(s, t, anim); continue; }
+    LB = []; LBhid = 0; ZF = 1;
     const p0 = PROF ? performance.now() : 0, since = l.paintedAt == null ? dt : t - l.paintedAt;
     l.ctx.setTransform(s.res, 0, 0, s.res, -s.win.x0 * s.res, -s.win.y0 * s.res);   // paint in sheet pixels, whatever part of the sheet this canvas covers and however fine it is
-    l.paint(l.ctx, t, anim, Math.min(since, .12)); l.paintedAt = t; need[l.id] = false; s.tex.needsUpdate = true;
+    l.paint(l.ctx, t, anim, Math.min(since, .12)); l.paintedAt = t; need[l.id] = false; s.tex.needsUpdate = true; l.hid = LBhid;
+    if (s.d) paintDetail(s, t, anim);
     if (PROF) { PROF.paint[l.id] = (PROF.paint[l.id] || 0) + performance.now() - p0; PROF.uploads++; PROF.slow = slow; } }
   stepPlanes(anim);
   // the names at the corner of the sheets are for the wide view: close in, they would stand between the reader and the island
@@ -2046,7 +2154,7 @@ function tick() {
   }
   { const d = camera.position.distanceTo(controls.target), near = d < 400 ? .4 : 2;      // close over a city box the camera needs to see things an arm's length away
     if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); } }
-  controls.update();
+  controls.update(); detailStep(t); waitingNote();
   const r0 = PROF ? performance.now() : 0;
   renderer.render(scene, camera); frame++;
   if (PROF) { PROF.render += performance.now() - r0; PROF.frames++; }

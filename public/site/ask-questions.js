@@ -67,12 +67,6 @@
       ['Why is no vehicle shown here?', 'Γιατί δεν εμφανίζεται κανένα όχημα εδώ;'],
       ['Where does the street data come from?', 'Από πού έρχονται τα δεδομένα των δρόμων;'],
     ],
-    city3d: [
-      ['What do the layers on the rail do?', 'Τι κάνουν τα στρώματα στη μπάρα;'],
-      ['Is the relief measured or drawn?', 'Το ανάγλυφο είναι μετρημένο ή σχεδιασμένο;'],
-      ['Which schools are marked on the island?', 'Ποια σχολεία είναι σημειωμένα στο νησί;'],
-      ['What can I learn from this that a table cannot show?', 'Τι μπορώ να μάθω εδώ που δεν δείχνει ένας πίνακας;'],
-    ],
     vehicles: [
       ['Why is a sensor quiet?', 'Γιατί ένας αισθητήρας είναι σιωπηλός;'],
       ['What does this sensor measure?', 'Τι μετρά αυτός ο αισθητήρας;'],

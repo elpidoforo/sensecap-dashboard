@@ -9,7 +9,7 @@
   'use strict';
   const SC = (window.SC = window.SC || {});
   const GROUP = {
-    home: 'today', board: 'today', city3d: 'today', alerts: 'today',
+    home: 'today', board: 'today', alerts: 'today',
     layers: 'record', weather: 'record', explore: 'record', library: 'record',
     join: 'schools', schools: 'schools', districts: 'schools', guides: 'schools',
     council: 'think', mirror: 'think', whatif: 'think', reports: 'think',

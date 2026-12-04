@@ -11,7 +11,7 @@ One page app at `/`, in the Nemesis Classic look (navy glass, copper and cyan, s
 | Menu | Page | What it is |
 | --- | --- | --- |
 | The whole project | `home` | The eight windows on one island, tour mode |
-| Today | `board`, `city3d` | City board with live school readings; Cyprus 3D (embeds `/3d.html?embed=1`) |
+| Today | `board` | City board with live school readings |
 | The record | `weather`, `explore` | Met Office record (warnings, forecast, radar, sea, stations); Explore data (compare, timeline, number finder, sensor vs official, download) |
 | Schools and places | `schools` | Schools and teams, announcements from teachers |
 | In the field | `map`, `vehicles` | Live map (embeds `/map.html?embed=1`); vehicles and trips |

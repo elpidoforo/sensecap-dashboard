@@ -104,7 +104,6 @@
         strip,
         h('div', { class: 'tiles' },
           h('a', { class: 'tile', href: '#/map' }, App.icon('map'), 'Map'),
-          h('a', { class: 'tile', href: '#/3d' }, App.icon('cube'), '3D island'),
           h('a', { class: 'tile', href: '#/met' }, App.icon('sky'), 'Met Office'),
           h('a', { class: 'tile', href: '#/vehicles' }, App.icon('chart'), 'All data')),
         teamDev ? [h('div', { class: 'sechead' }, h('h2', null, 'Your team\'s vehicle')), vcard(teamDev, h('span', { class: 'tag team' }, me.team.name))] : null,
@@ -309,5 +308,4 @@
     view.append(frame);
   };
   App.route(/^\/map$/, embed('Map', '/map.html?embed=1'), { tab: 'home' });
-  App.route(/^\/3d$/, embed('3D island', '/3d.html?embed=1'), { tab: 'home' });
 })();

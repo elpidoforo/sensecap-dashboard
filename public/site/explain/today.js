@@ -1,4 +1,4 @@
-/* Explainer content: today pages (home, board, city3d, alerts). Plain data, no logic. */
+/* Explainer content: today pages (home, board, alerts). Plain data, no logic. */
 (function () {
   'use strict';
   window.SC = window.SC || {};
@@ -20,7 +20,7 @@
           s: ['A diamond marks the two gates, Check and Oversight, where a person decides.', 'Ένας ρόμβος σημαδεύει τις δύο πύλες, τον Έλεγχο και την Εποπτεία, όπου αποφασίζει άνθρωπος.'],
           c: ['Oversight opens only for teachers who sign in. Visitors never need an account.', 'Η Εποπτεία ανοίγει μόνο σε εκπαιδευτικούς που συνδέονται. Οι επισκέπτες δεν χρειάζονται λογαριασμό.'] },
         { scene: 'flag', h: ['Take the tour', 'Κάνε την ξενάγηση'],
-          s: ['Under Tour mode, press Start. You visit six pages in order, from Cyprus 3D to Ask.', 'Στη γραμμή Ξενάγηση πάτα «Ξεκινήστε». Επισκέπτεσαι έξι σελίδες με τη σειρά, από την Κύπρο 3D ως το Ρωτήστε.'],
+          s: ['Press Start on the tour line. The tour follows one question through five steps, and each step asks you to do one thing.', 'Πάτα Ξεκινήστε στη γραμμή της ξενάγησης. Η ξενάγηση ακολουθεί μία ερώτηση σε πέντε βήματα, και κάθε βήμα σου ζητά να κάνεις ένα πράγμα.'],
           c: ['Press Next to move on, or the close button to leave. The menu has the same route as Tour mode.', 'Πάτα «Επόμενο» για να προχωρήσεις ή το κουμπί κλεισίματος για έξοδο. Η ίδια διαδρομή υπάρχει στο μενού ως «Λειτουργία ξενάγησης».'] },
       ],
     },
@@ -43,27 +43,6 @@
         { scene: 'compare', h: ['Last 24 hours', 'Τελευταίες 24 ώρες'],
           s: ['The chart puts our sensors’ temperature next to the Met Office stations nearest the schools.', 'Το γράφημα βάζει τη θερμοκρασία των αισθητήρων μας δίπλα στους σταθμούς της Μετεωρολογικής κοντά στα σχολεία.'],
           c: ['The lines need not match, since buses move. The grid below shows which hours every school reported.', 'Οι γραμμές δεν χρειάζεται να ταυτίζονται, τα λεωφορεία κινούνται. Το πλέγμα δείχνει ποιες ώρες έστειλαν όλα τα σχολεία.'] },
-      ],
-    },
-
-    city3d: {
-      lead: ['The island in 3D, with our sensors as columns. The pill at the top says how old the newest reading is.', 'Το νησί σε 3D, με τους αισθητήρες μας ως στήλες. Η ετικέτα στην κορυφή δείχνει πόσο παλιά είναι η νεότερη μέτρηση.'],
-      steps: [
-        { scene: 'globe', h: ['Drag and zoom', 'Σύρε και μεγέθυνε'],
-          s: ['Drag to turn the island, scroll to zoom. Press Whole island to fly back to the start view.', 'Σύρε για να γυρίσεις το νησί, κύλησε για μεγέθυνση. Πάτα «Όλο το νησί» για να γυρίσεις στην αρχική θέα.'],
-          c: ['Press Tour and the island turns by itself. Touch it and the tour stops.', 'Πάτα «Περιήγηση» και το νησί γυρίζει μόνο του. Όταν το αγγίξεις, σταματά.'] },
-        { scene: 'weather', h: ['Pick a layer', 'Διάλεξε στρώμα'],
-          s: ['In the panel on the left, colour the ground by Island, Temperature, Elevation, Air quality or Dust.', 'Στο πάνελ αριστερά χρωμάτισε το έδαφος με Νησί, Θερμοκρασία, Υψόμετρο, Ποιότητα αέρα ή Σκόνη.'],
-          c: ['Temperature, air quality and dust come from a weather model (Open-Meteo), not from our sensors.', 'Η θερμοκρασία, ο αέρας και η σκόνη προέρχονται από μοντέλο καιρού (Open-Meteo), όχι από τους αισθητήρες μας.'] },
-        { scene: 'air', h: ['Add layers', 'Πρόσθεσε στρώματα'],
-          s: ['Switch on Wind, Clouds and rain or Sea conditions to see them on the island.', 'Ενεργοποίησε Άνεμος, Σύννεφα και βροχή ή Συνθήκες θάλασσας για να τα δεις στο νησί.'],
-          c: ['The Height of mountains slider stretches the relief on purpose, so mountains look taller than they are.', 'Το ρυθμιστικό «Ύψος βουνών» τεντώνει το ανάγλυφο επίτηδες, γι’ αυτό τα βουνά φαίνονται ψηλότερα.'] },
-        { scene: 'sensor', h: ['Sensor columns', 'Στήλες αισθητήρων'],
-          s: ['Column height shows the reading. Under Sensor columns show, pick which reading to follow.', 'Το ύψος της στήλης δείχνει τη μέτρηση. Στο «Οι στήλες δείχνουν» διάλεξε ποια μέτρηση θες.'],
-          c: ['Vehicle columns stand at delayed, rounded positions. Teachers see exact ones after signing in.', 'Οι στήλες των οχημάτων είναι σε θέσεις με καθυστέρηση και στρογγυλοποίηση. Οι εκπαιδευτικοί βλέπουν τις ακριβείς μετά τη σύνδεση.'] },
-        { scene: 'search', h: ['Open a sensor', 'Άνοιξε αισθητήρα'],
-          s: ['Press a sensor in the right-hand list to fly to its column. Press a column to open its page.', 'Πάτα έναν αισθητήρα στη λίστα δεξιά για να πετάξεις στη στήλη του. Πάτα μια στήλη για να ανοίξει η σελίδα του.'],
-          c: ['Sort the list by Highest first, Lowest first or By name. Sensor list in the panel hides it.', 'Ταξινόμησε τη λίστα με Πρώτες οι υψηλότερες, Πρώτες οι χαμηλότερες ή Ανά όνομα. Το «Λίστα αισθητήρων» την κρύβει.'] },
       ],
     },
 

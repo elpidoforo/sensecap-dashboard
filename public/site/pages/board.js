@@ -306,7 +306,7 @@
       const pageHead = head.querySelector('.page-head');
 
       const links = el('nav', { class: 'bd-links', 'aria-label': T('Related pages', 'Σχετικές σελίδες') },
-        [['weather', T('Weather', 'Καιρός')], ['explore', T('Air', 'Αέρας')], ['vehicles', T('Vehicles', 'Οχήματα')], SC.me ? ['approvals', T('Oversight', 'Εποπτεία')] : ['city3d', T('Cyprus 3D', 'Κύπρος 3D')]]
+        [['weather', T('Weather', 'Καιρός')], ['explore', T('Air', 'Αέρας')], ['vehicles', T('Vehicles', 'Οχήματα')], SC.me ? ['approvals', T('Oversight', 'Εποπτεία')] : ['stack', T('Stack in 3D', 'Στοίβα σε 3D')]]
           .filter(([id]) => ready(id))
           .map(([id, l]) => el('a', { class: 'bd-lk', href: '#/' + id }, l, arrowSvg())));
 
@@ -326,7 +326,7 @@
         mapMsg, mapBox, valsList, pmLegend,
         el('div', { class: 'bd-foot' }, el('span', { class: 'lg' }, el('span', null, T('Lower', 'Χαμηλότερο')), rampBar, el('span', null, T('Higher', 'Υψηλότερο'))),
           el('span', { class: 'lg' }, el('span', { class: 'sq' }), T('School (column)', 'Σχολείο (στήλη)')), el('span', { class: 'lg' }, el('span', { class: 'st' }), T('Met Office station', 'Σταθμός Μετεωρολογικής')),
-          ready('city3d') ? inl('city3d', T('Turn it in Cyprus 3D', 'Γυρίστε το σε 3D')) : null));
+          ready('stack') ? inl('stack', T('See every layer in 3D', 'Δείτε κάθε στρώμα σε 3D')) : null));
 
       /* Sensors by school: which sensors stand behind each column, and why a school can have no reading while sensors are online (model: viz/schoolsensors-data.js, tested) */
       const sensBody = el('div', { 'aria-live': 'polite' });

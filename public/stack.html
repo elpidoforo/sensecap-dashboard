@@ -141,6 +141,7 @@ html.on-site,html.on-site body{background:transparent}
 .tools .view[aria-pressed="true"]{background:rgba(75,191,224,.2);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(75,191,224,.6)}
 .tools .sep{flex:0 0 1px;align-self:stretch;margin:3px 4px;background:var(--edge)}
 .note{font:600 8.5px/1.5 var(--mono);color:#44607d;max-width:240px}
+.lbnote{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:4;max-width:calc(100vw - 32px);padding:6px 12px;border-radius:999px;background:rgba(4,10,18,.86);border:1px solid rgba(242,165,107,.6);color:#F2C48A;font:700 10.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;pointer-events:none}
 .hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));
   font:600 9px/1 var(--mono);letter-spacing:1px;color:var(--faint);pointer-events:none;opacity:.9}
 @media (max-width:860px){
@@ -220,6 +221,7 @@ body.solo-on .legend{animation:lgin .45s .45s both}
     <p class="note" style="text-align:right" data-el="ΚΑΘΕ ΣΤΡΩΜΑ ΔΕΙΧΝΕΙ ΤΗΝ ΠΗΓΗ ΤΟΥ ΚΑΙ ΠΟΣΟ ΠΑΛΙΑ ΕΙΝΑΙ ΤΑ ΔΕΔΟΜΕΝΑ ΤΟΥ · ΟΣΑ ΔΕΝ ΕΧΟΥΝ ΔΕΔΟΜΕΝΑ ΤΟ ΛΕΝΕ">EACH LAYER SHOWS ITS SOURCE AND HOW OLD ITS DATA IS · THE ONES WITH NO DATA SAY SO</p>
   </div>
 </div>
+<div class="lbnote" id="lbnote" role="status" hidden></div>
 <div class="hint" id="hint" data-el="Η ΞΕΝΑΓΗΣΗ ΔΕΙΧΝΕΙ ΚΑΘΕ ΦΥΛΛΟ ΜΕ ΤΗ ΣΕΙΡΑ · ΣΥΡΕ Ή ΠΑΤΑ ΚΑΤΙ ΓΙΑ ΝΑ ΑΝΑΛΑΒΕΙΣ">THE TOUR SHOWS EVERY SHEET IN TURN · DRAG OR PRESS ANYTHING TO TAKE OVER</div>
 <script src="/site/island.js"></script>
 <script src="/stack-guard.js"></script>
