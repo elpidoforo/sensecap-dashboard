@@ -266,3 +266,18 @@ a.hm-tile:focus-visible { outline: 2px solid var(--nm-copper-2); outline-offset:
 .hm3-all:hover { color: #fff; } .hm3-all:focus-visible { outline: 2px solid var(--nm-copper-2); outline-offset: 2px; border-radius: 6px; }
 .hm-mission-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .hm > .hm3 { margin-bottom: 26px; }
+
+/* the live boards on the home page: one page's board at a time, in a box with its own scroll */
+.hm-boards { margin-bottom: 30px; }
+.hm-bd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.hm-bd-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--nm-edge-2); background: rgba(255,255,255,.04); color: var(--nm-ink-soft); font: 600 13.5px/1.2 var(--nm-font); cursor: pointer; }
+.hm-bd-tab:hover { background: rgba(255,255,255,.09); }
+.hm-bd-tab[aria-selected="true"] { background: var(--nm-copper-2); border-color: var(--nm-copper-2); color: #0C1626; }
+.hm-bd-tab:focus-visible, .hm-bd-box:focus-visible { outline: 2px solid var(--nm-cyan); outline-offset: 2px; }
+.hm-bd-cap { margin: 0 0 12px; max-width: 900px; font: 400 14px/1.45 var(--nm-font); color: var(--nm-lede); }
+.hm-bd-cap a { color: var(--nm-copper-2); font-weight: 600; white-space: nowrap; }
+.hm-bd-box { max-height: min(86vh, 900px); overflow: auto; border-radius: 20px; border: 1px solid var(--nm-edge); background: rgba(8, 16, 30, .55); padding: 14px; overscroll-behavior: contain; }
+.hm-bd-in > .sc-head, .hm-bd-in .page-head { display: none; }   /* the tab and the line above already name the board */
+.hm-bd-wait { padding: 60px 16px; text-align: center; color: var(--nm-mute); font: 500 14px/1.4 var(--nm-font); }
+.hm-bd-wait a { color: var(--nm-copper-2); font-weight: 600; }
+@media (max-width: 640px) { .hm-bd-box { padding: 8px; max-height: 80vh; } .hm-bd-tab { padding: 7px 11px; font-size: 13px; } }

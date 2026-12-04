@@ -409,7 +409,7 @@
   }
 
   /* The main tools of each group: the same picks lead the home page. Every other page of a group sits behind its "All ... tools" button. */
-  const MAIN = { view: ['board', 'layers', 'health', 'flow', 'live', 'journey', 'weather', 'checkrun', 'signals'], analyze: ['explore', 'changed', 'vent', 'claims'], build: ['workshop', 'start'], class: ['join', 'schools', 'lessons'] };
+  const MAIN = { view: ['board', 'layers', 'stack', 'weather'], analyze: ['explore', 'changed', 'vent', 'claims'], build: ['workshop', 'start'], class: ['join', 'schools', 'lessons'] };
   SC.mainTools = (sec) => (MAIN[sec] || []).filter((id) => isReady(id));
   const menuOpen = new Set(String(store.get('sc.menu.open') || '').split(',').filter(Boolean));
   function setMenuGroup(sec, on) {
@@ -716,6 +716,7 @@
   SC.register = (id, def) => { SC.pages[id] = def; };
   const loading = {};
   const BUILD = '20261116-arakapas';
+  SC.loadPage = (id) => loadPage(id);   /* the home page plays one live board at a time inside itself */
   function loadPage(id) {
     if (SC.pages[id]) return Promise.resolve(SC.pages[id]);
     if (loading[id]) return loading[id];

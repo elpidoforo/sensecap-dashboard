@@ -442,7 +442,43 @@
             el('a', { class: 'nm-btn', href: '#/about' }, T('Read about the project', 'Διάβασε για το έργο'))));
         mission.hidden = false;
       });
-      const hm = el('div', { class: 'hm' }, el('div', { class: 'hm-sky', 'aria-hidden': 'true' }), mission, three, head, route, coreSlot, stage, list, status, legend, stackSec, sec);
+      /* ---- the live boards: six pages that show the data moving. One plays at a time, inside this page, and only once the reader has scrolled to it. ---- */
+      // The board is the page itself (its own code, its own data and its own honest labels), drawn into a box here; nothing is copied.
+      const BOARDS = ['health', 'flow', 'live', 'journey', 'checkrun', 'signals'].filter((id) => SC.isReady(id) && SC.pageInfo(id) && SC.loadPage);
+      let boardNow = null, boardStop = null, boardTok = 0;
+      const boardBox = el('div', { class: 'hm-bd-box', id: 'hm-bd-box', role: 'tabpanel', tabindex: '0', 'data-embed': '1' });
+      const boardCap = el('p', { class: 'hm-bd-cap' });
+      const boardTabs = el('div', { class: 'hm-bd-tabs', role: 'tablist', 'aria-label': T('Live boards', 'Ζωντανοί πίνακες') },
+        BOARDS.map((id) => el('button', { type: 'button', class: 'hm-bd-tab', role: 'tab', id: 'hm-bd-t-' + id, 'aria-controls': 'hm-bd-box', 'aria-selected': 'false', dataset: { id }, onclick: () => showBoard(id) }, SC.pageInfo(id).name)));
+      function stopBoard() { boardTok++; if (typeof boardStop === 'function') { try { boardStop(); } catch (e) { /* the board is being closed anyway */ } } boardStop = null; }
+      function showBoard(id) {
+        if (!alive || id === boardNow) return;
+        stopBoard(); boardNow = id; const my = boardTok, inf = SC.pageInfo(id);
+        boardTabs.querySelectorAll('.hm-bd-tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.id === id ? 'true' : 'false'));
+        boardBox.setAttribute('aria-labelledby', 'hm-bd-t-' + id);
+        boardCap.replaceChildren(el('span', null, inf.desc + ' '), el('a', { href: link(id) }, T('Open the full page', 'Άνοιξε ολόκληρη τη σελίδα')));
+        const inner = el('div', { class: 'hm-bd-in' }); boardBox.replaceChildren(el('div', { class: 'hm-bd-wait' }, T('Starting the board…', 'Ο πίνακας ξεκινά…')));
+        SC.loadPage(id).then((def) => {
+          if (my !== boardTok || !alive) return;
+          boardBox.replaceChildren(inner);
+          const noHead = () => inner.querySelectorAll('.sc-head, .page-head').forEach((n) => n.remove());   /* the tab already names the board, and a page has one main heading */
+          const pending = def.render(inner, { id, args: [], query: new URLSearchParams(''), me: SC.me, lang: SC.lang, go: SC.go }); noHead();
+          return Promise.resolve(pending).then((out) => { noHead();
+            if (my !== boardTok || !alive) { if (typeof out === 'function') out(); return; }
+            boardStop = typeof out === 'function' ? out : null;
+            timers.push(setTimeout(() => { if (my === boardTok && alive) { noHead(); window.dispatchEvent(new Event('resize')); } }, 400)); });   /* a board that measured its box too early draws again at the right size */
+        }).catch(() => { if (my === boardTok && alive) boardBox.replaceChildren(el('div', { class: 'hm-bd-wait' }, T('This board could not start here. ', 'Ο πίνακας δεν ξεκίνησε εδώ. '), el('a', { href: link(id) }, T('Open its page', 'Άνοιξε τη σελίδα του')))); });
+      }
+      const boardsSec = BOARDS.length ? el('section', { class: 'hm-boards', 'aria-label': T('Live boards', 'Ζωντανοί πίνακες') },
+        el('div', { class: 'hm-wins-head' },
+          el('div', null, el('div', { class: 'eyebrow' }, T('Watch the data move', 'Δες τα δεδομένα να κινούνται')), el('h2', null, T('Live boards', 'Ζωντανοί πίνακες'))),
+          el('p', null, T('One board plays at a time. Press a name to change it.', 'Παίζει ένας πίνακας κάθε φορά. Πάτησε ένα όνομα για να αλλάξεις.'))),
+        boardTabs, boardCap, boardBox) : null;
+      if (boardsSec) {
+        if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); showBoard(BOARDS[0]); } }, { rootMargin: '200px' }); io.observe(boardsSec); boardsSec._io = io; }
+        else showBoard(BOARDS[0]);
+      }
+      const hm = el('div', { class: 'hm' }, el('div', { class: 'hm-sky', 'aria-hidden': 'true' }), mission, three, boardsSec, head, route, coreSlot, stage, list, status, legend, stackSec, sec);
       root.append(hm);
 
       /* ---------- layout: ring, chevrons, travelling dots and the light pillars ---------- */
@@ -603,7 +639,7 @@
       updateWindows();
 
       return () => {
-        alive = false;
+        alive = false; stopBoard(); if (boardsSec && boardsSec._io) boardsSec._io.disconnect();
         timers.forEach(clearInterval);
         cancelAnimationFrame(raf);
         window.removeEventListener('resize', relayout);

@@ -133,7 +133,8 @@
       let dead = false, obs = null, io = null, strip = null;
       const place = () => {
         if (dead || !strip) return;
-        const head = page.querySelector('.sc-head') || page.querySelector('.page-head');   // the page title block, wherever the page keeps it
+        const own = (sel) => [...page.querySelectorAll(sel)].find((h) => !h.closest('[data-embed]'));   /* a page shown inside another page (the live boards on the home page) keeps its title out of this */
+        const head = own('.sc-head') || own('.page-head');   // the page title block, wherever the page keeps it
         if (head) { if (strip.previousElementSibling !== head) head.after(strip); } else if (page.firstElementChild !== strip) page.prepend(strip);
       };
       loadFor(id).then(() => {
