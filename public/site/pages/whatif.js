@@ -248,6 +248,8 @@
         return null;
       }
       const baseOf = (s) => ({ pm: pmBaseline(s), co2: readSchool(s, 'co2'), temp: readSchool(s, 'temp'), hum: readSchool(s, 'hum') });
+      // the word for the starting value: a model value is never called a measurement, in the page or in the copied summary
+      const startWord = (b) => (b && b.src === 'model' ? T('model value, not measured ', 'τιμή μοντέλου, όχι μέτρηση ') : b && b.src === 'open' ? T('measured by volunteer sensors ', 'μέτρηση από αισθητήρες εθελοντών ') : T('measured ', 'μετρήθηκε '));
       const sourceText = (b) => (b.src === 'sensors' ? T('Our school sensors (' + b.n + ')', 'Οι αισθητήρες του σχολείου (' + b.n + ')')
         : b.src === 'open' ? T('Sensor.Community, ' + b.n + ' volunteer sensor' + (b.n === 1 ? '' : 's') + ' within 12 km', 'Sensor.Community, ' + b.n + ' αισθητήρες εθελοντών σε απόσταση έως 12 χλμ.')
           : b.src === 'model' ? T('Open-Meteo air-quality model, nearest point about ' + Math.max(1, b.km) + ' km away', 'Μοντέλο ποιότητας αέρα Open-Meteo, κοντινότερο σημείο σε περίπου ' + Math.max(1, b.km) + ' χλμ.')
@@ -260,10 +262,10 @@
         return el('div', null, el('div', { class: 'err', role: 'alert' }, T('The readings could not be loaded. ', 'Δεν φορτώθηκαν οι μετρήσεις. ') + (e && e.message ? e.message : '')),
           el('div', { style: { marginTop: '10px' } }, el('button', { type: 'button', class: 'nm-btn', onclick: retry }, T('Try again', 'Δοκιμάστε ξανά'))));
       }
-      const delta = (d, unit, dec) => {
+      const delta = (d, unit, dec, modelled) => {
         const r = Math.round(d * Math.pow(10, dec)) / Math.pow(10, dec);
         const cls = r > 0 ? ' up' : r === 0 ? ' eq' : '';
-        return el('span', { class: 'wf-delta' + cls }, r === 0 ? null : ic(r < 0 ? 'down' : 'up'), r === 0 ? T('Same as measured', 'Ίδιο με τη μέτρηση') : sgn(r, dec) + ' ' + unit + T(' vs measured', ' έναντι της μέτρησης'));
+        return el('span', { class: 'wf-delta' + cls }, r === 0 ? null : ic(r < 0 ? 'down' : 'up'), r === 0 ? (modelled ? T('Same as the model value', 'Ίδιο με την τιμή του μοντέλου') : T('Same as measured', 'Ίδιο με τη μέτρηση')) : sgn(r, dec) + ' ' + unit + (modelled ? T(' vs the model value', ' έναντι της τιμής του μοντέλου') : T(' vs measured', ' έναντι της μέτρησης')));
       };
       const staleBadge = (t) => (t && Date.now() - t > FRESH ? el('span', { class: 'nm-badge nm-badge--warn' }, T('Old reading', 'Παλιά μέτρηση')) : null);
 
@@ -399,20 +401,20 @@
           el('div', { class: 'wf-stats' },
             el('div', { class: 'wf-stat st-base' }, el('span', { class: 'k' }, T('Measured now', 'Μετρήθηκε τώρα')),
               el('strong', null, f1(B), el('small', null, 'µg/m³')),
-              el('span', { class: 'sub' }, sourceText(b.pm)), el('span', { class: 'sub' }, T('Reading ', 'Μέτρηση ') + agoText(b.pm.t)), staleBadge(b.pm.t)),
+              el('span', { class: 'sub' }, sourceText(b.pm)), el('span', { class: 'sub' }, (b.pm.src === 'model' ? T('Model value, not a measurement, ', 'Τιμή μοντέλου, όχι μέτρηση, ') : T('Reading ', 'Μέτρηση ')) + agoText(b.pm.t)), staleBadge(b.pm.t)),
             el('div', { class: 'wf-stat st-mean' }, el('span', { class: 'k' }, T('Estimate with your changes', 'Εκτίμηση με τις αλλαγές σας')),
-              el('strong', null, f1(r.mean), el('small', null, 'µg/m³')), delta(r.mean - B, 'µg/m³', 1)),
+              el('strong', null, f1(r.mean), el('small', null, 'µg/m³')), delta(r.mean - B, 'µg/m³', 1, b.pm.src === 'model')),
             el('div', { class: 'wf-stat st-range' }, el('span', { class: 'k' }, T('80 % range of the estimate', 'Εύρος 80 % της εκτίμησης')),
               el('strong', null, f1(p10) + T(' to ', ' έως ') + f1(p90)), el('span', { class: 'sub' }, T('µg/m³, where 8 in 10 possible readings land', 'µg/m³, όπου βρίσκονται 8 στις 10 πιθανές τιμές'))),
             el('div', { class: 'wf-stat st-gauge' }, el('span', { class: 'k' }, T('Chance the reading stays under ' + WHO + ' µg/m³', 'Πιθανότητα η τιμή να μείνει κάτω από ' + WHO + ' µg/m³')),
               gauge(under),
-              el('small', null, dp === 0 ? T('As measured: ' + Math.round(under0 * 100) + ' %', 'Όπως μετρήθηκε: ' + Math.round(under0 * 100) + ' %')
-                : el('span', null, el('b', { class: dp < 0 ? 'dn' : '' }, (dp > 0 ? '+' : '−') + Math.abs(dp) + T(' points', ' μονάδες')), T(' vs as measured (' + Math.round(under0 * 100) + ' %)', ' έναντι της μέτρησης (' + Math.round(under0 * 100) + ' %)'))),
+              el('small', null, dp === 0 ? (b.pm.src === 'model' ? T('At the model value: ' + Math.round(under0 * 100) + ' %', 'Στην τιμή του μοντέλου: ' + Math.round(under0 * 100) + ' %') : T('As measured: ' + Math.round(under0 * 100) + ' %', 'Όπως μετρήθηκε: ' + Math.round(under0 * 100) + ' %'))
+                : el('span', null, el('b', { class: dp < 0 ? 'dn' : '' }, (dp > 0 ? '+' : '−') + Math.abs(dp) + T(' points', ' μονάδες')), (b.pm.src === 'model' ? T(' vs the model value (' + Math.round(under0 * 100) + ' %)', ' έναντι της τιμής του μοντέλου (' + Math.round(under0 * 100) + ' %)') : T(' vs as measured (' + Math.round(under0 * 100) + ' %)', ' έναντι της μέτρησης (' + Math.round(under0 * 100) + ' %)')))),
               el('small', null, T('WHO\'s ' + WHO + ' is a 24-hour average. One reading is not, so take this as a guide only.', 'Το ' + WHO + ' του ΠΟΥ είναι μέσος όρος 24 ωρών. Μία μέτρηση δεν είναι, γι’ αυτό δείτε το μόνο ως οδηγό.')))),
           el('figure', { class: 'wf-fig' },
             el('div', { class: 'wf-fig-h' }, el('span', { class: 'wf-cap' }, T('2,000 possible readings', '2.000 πιθανές τιμές')),
               el('div', { class: 'lg' }, kspan('#E8963F', el('i'), T('Middle 80 %', 'Κεντρικό 80 %')), kspan('#6f93c4', el('i'), T('Rest', 'Υπόλοιπο')),
-                el('span', null, el('i', { class: 'ln' }), T('As measured', 'Όπως μετρήθηκε')), kspan('#4CCBEA', el('i'), T('WHO guide', 'Οδηγός ΠΟΥ')))),
+                el('span', null, el('i', { class: 'ln' }), b.pm.src === 'model' ? T('Model value', 'Τιμή μοντέλου') : T('As measured', 'Όπως μετρήθηκε')), kspan('#4CCBEA', el('i'), T('WHO guide', 'Οδηγός ΠΟΥ')))),
             chart,
             el('figcaption', null, el('span', { class: 'sim' }, T('Simulation', 'Προσομοίωση')), el('span', null, T('A taller bar means more of the 2,000 possible readings. Values in µg/m³.', 'Μεγαλύτερη μπάρα σημαίνει περισσότερες από τις 2.000 πιθανές τιμές. Τιμές σε µg/m³.')))),
           el('div', { class: 'wf-split' }, el('span', { class: 'wf-cap' }, T('Where the dust comes from, with your settings', 'Από πού προέρχεται η σκόνη, με τις ρυθμίσεις σας')),
@@ -485,7 +487,7 @@
         L.push(T('Changes: cars ', 'Αλλαγές: αυτοκίνητα ') + sgn(S.cars, 0).replace('-', '−') + ' %, ' + T('electric buses ', 'ηλεκτρικά λεωφορεία ') + S.ev + ' %, ' + T('trees planted ', 'δέντρα ') + S.trees + ', ' + T('heat wave ', 'καύσωνας ') + (S.heat ? T('on', 'ναι') : T('off', 'όχι')));
         if (b.pm) {
           const B = b.pm.v, r = pmParts(B, s, K), d = dist(r.mean, K.varPct, oneAtATime(pmParts, B, s, K), K.unc), d0 = dist(pmParts(B, ZERO, K).mean, K.varPct, [], K.unc);
-          L.push('PM2.5: ' + T('measured ', 'μετρήθηκε ') + f1(B) + ' µg/m³ (' + sourceText(b.pm) + ', ' + agoText(b.pm.t) + '), ' + T('estimate ', 'εκτίμηση ') + f1(r.mean) + ' µg/m³, ' + T('80 % range ', 'εύρος 80 % ') + f1(Math.max(0, d.q(0.1))) + T(' to ', ' έως ') + f1(d.q(0.9)) + '. ' + T('Chance under ', 'Πιθανότητα κάτω από ') + WHO + ' µg/m³: ' + Math.round(d.below(WHO) * 100) + ' % (' + T('as measured ', 'όπως μετρήθηκε ') + Math.round(d0.below(WHO) * 100) + ' %).');
+          L.push('PM2.5: ' + startWord(b.pm) + f1(B) + ' µg/m³ (' + sourceText(b.pm) + ', ' + agoText(b.pm.t) + '), ' + T('estimate ', 'εκτίμηση ') + f1(r.mean) + ' µg/m³, ' + T('80 % range ', 'εύρος 80 % ') + f1(Math.max(0, d.q(0.1))) + T(' to ', ' έως ') + f1(d.q(0.9)) + '. ' + T('Chance under ', 'Πιθανότητα κάτω από ') + WHO + ' µg/m³: ' + Math.round(d.below(WHO) * 100) + ' % (' + (b.pm.src === 'model' ? T('at the model value ', 'στην τιμή του μοντέλου ') : T('as measured ', 'όπως μετρήθηκε ')) + Math.round(d0.below(WHO) * 100) + ' %).');
         } else L.push('PM2.5: ' + T('no reading available, no estimate.', 'δεν υπάρχει μέτρηση, δεν υπάρχει εκτίμηση.'));
         [['CO2', b.co2, co2Parts, K.varCo2, 'ppm', 0, null], [T('Temperature', 'Θερμοκρασία'), b.temp, tempParts, 0, '°C', 1, K.varT]].forEach(([nm, bb, fn, vs, u, dec, abs]) => {
           if (!bb) { L.push(nm + ': ' + T('no recent reading, no estimate.', 'καμία πρόσφατη μέτρηση, καμία εκτίμηση.')); return; }

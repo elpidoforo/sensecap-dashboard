@@ -1,7 +1,7 @@
 {
  "id": "checks",
- "recorded": "2026-11-26T19:57:04.635Z",
- "commit": "981ed2e",
+ "recorded": "2026-12-04T11:41:44.945Z",
+ "commit": "557551f",
  "scope": [
   "The widget tests in tests/viz. Other tests of the site (pages in a real browser, the guide, the server) are not part of this file.",
   "Οι έλεγχοι των γραφικών στο tests/viz. Άλλοι έλεγχοι του ιστοτόπου (σελίδες σε πραγματικό φυλλομετρητή, ο οδηγός, ο διακομιστής) δεν είναι σε αυτό το αρχείο."
