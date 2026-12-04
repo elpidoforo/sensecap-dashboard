@@ -404,9 +404,17 @@ body.nm-page { overflow-x: hidden; }
 .btn-gold:hover { color: var(--nm-gold-ink); }
 
 /* tour bar */
-.tour { position: fixed; z-index: 20; left: calc(50% + var(--nm-side-w) / 2); bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 18px; border-radius: 999px; background: var(--nm-glass); border: 1px solid var(--nm-glass-edge); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 16px 36px -16px rgba(0,0,0,.7); color: var(--nm-ink-soft); font: 500 14px/1.2 var(--nm-font); max-width: calc(100vw - 24px); }
-.tour b { color: var(--nm-copper-2); }
-@media (max-width: 899px) { .tour { left: 50%; } }
+/* the tour bar: the question stays in sight on every step, with one thing to do */
+.tour { position: fixed; z-index: 20; left: calc(var(--nm-side-w) + 16px); right: 240px; bottom: 18px; max-width: 860px; padding: 10px 12px 12px 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(58, 44, 40, .96), rgba(21, 38, 61, .97)); border: 1px solid rgba(242, 165, 107, .55); box-shadow: 0 18px 40px -16px rgba(0,0,0,.8); color: var(--nm-ink-soft); font: 400 13.5px/1.4 var(--nm-font); }
+.tour-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.tour-q { color: #fff; font-weight: 600; font-size: 14.5px; }
+.tour-dots { display: inline-flex; gap: 4px; } .tour-dots i { width: 18px; height: 4px; border-radius: 3px; background: rgba(255,255,255,.22); } .tour-dots i.d { background: var(--nm-copper-2); }
+.tour-n { color: var(--nm-lede); font-size: 12.5px; }
+.tour-btns { display: inline-flex; gap: 6px; margin-left: auto; } .tour-btns .nm-btn { padding: 6px 12px; }
+.tour-do { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12); } .tour-do b { color: var(--nm-copper-2); } .tour-do a { color: var(--nm-copper-2); font-weight: 600; }
+.tour-pick { display: block; margin-top: 8px; max-width: 100%; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--nm-edge-2); background: #12213a; color: #fff; font: 500 13.5px/1.2 var(--nm-font); }
+body.touring #view { padding-bottom: 170px; }
+@media (max-width: 899px) { .tour { left: 8px; right: 8px; bottom: 8px; } .tour-do { padding-right: 64px; } .tour-btns { margin-left: 0; } body.touring #view { padding-bottom: 230px; } }
 
 /* toast */
 #toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 12px; background: #0d1a2c; border: 1px solid var(--nm-edge-2); color: var(--nm-ink-soft); font: 500 14px/1.3 var(--nm-font); transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); }
@@ -478,3 +486,14 @@ select.nm-input { appearance: none; }
 
 /* on a phone the motto sits below the name, not on top of it */
 @media (max-width: 640px) { .wl-mt { top: 21%; } }
+
+/* the short menu: one button per group opens the rest of its tools; a last link opens the site map */
+.sm-more { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: calc(100% - 4px); margin: 2px 2px 4px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; color: var(--nm-copper-2); font: 600 12.6px/1.3 var(--nm-font); text-align: left; cursor: pointer; }
+.sm-more:hover { background: var(--nm-side-hover); }
+.sm-more:focus-visible, .sm-all:focus-visible { outline: 2px solid var(--nm-cyan); outline-offset: 2px; }
+.sm-more i { font-style: normal; font-weight: 600; font-size: 11px; color: var(--nm-side-head); }
+.sm-more i::after { content: " \203A"; display: inline-block; margin-left: 4px; font-size: 14px; color: var(--nm-copper-2); transition: transform .15s; }
+.sm-more[aria-expanded="true"] i::after { transform: rotate(90deg); }
+.sm-all { display: block; margin: 10px 12px 4px; padding-top: 10px; border-top: 1px solid var(--nm-side-line); color: var(--nm-copper-2); font: 600 12.6px/1.3 var(--nm-font); text-decoration: none; }
+.sm-all:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .sm-more i::after { transition: none; } }

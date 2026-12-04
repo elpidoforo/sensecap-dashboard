@@ -328,6 +328,43 @@
           el('span', { class: 'lg' }, el('span', { class: 'sq' }), T('School (column)', 'Σχολείο (στήλη)')), el('span', { class: 'lg' }, el('span', { class: 'st' }), T('Met Office station', 'Σταθμός Μετεωρολογικής')),
           ready('city3d') ? inl('city3d', T('Turn it in Cyprus 3D', 'Γυρίστε το σε 3D')) : null));
 
+      /* Sensors by school: which sensors stand behind each column, and why a school can have no reading while sensors are online (model: viz/schoolsensors-data.js, tested) */
+      const sensBody = el('div', { 'aria-live': 'polite' });
+      const sensCard = el('section', { class: 'nm-card bd-br bd-sens', hidden: true, 'aria-label': T('Sensors by school', 'Αισθητήρες ανά σχολείο') }, sensBody);
+      let sensLib = !!(SC.viz && SC.viz.schoolSensorsData);
+      if (!sensLib) { const sc = document.createElement('script'); sc.src = '/site/viz/schoolsensors-data.js'; sc.onload = () => { sensLib = true; if (alive) paintMap(); }; sc.onerror = () => sc.remove(); document.head.append(sc); }
+      function paintSens(C, cols, now) {
+        if (!sensLib || !C) { sensCard.hidden = true; return; }
+        const dv = devices();
+        const m = SC.viz.schoolSensorsData.build({
+          schools: SCH.map((x) => ({ id: x.id, name: [x.n, x.n] })), cat: { id: C.id, name: [C.en, C.el] }, freshH: FRESH / HOUR,
+          devices: dv.map((d) => { const r = reading(d, C.id, now), ms = (d.measurements || []).filter((x) => !isGps(x)); return { name: d.name || d.eui, school: schoolOf(d), state: stateOf(d, now), seen: seenMs(d), has: ms.some((x) => catOf(x) === C.id), value: r ? { v: r.v, t: r.t } : null, kinds: CATS.filter((c) => ms.some((x) => catOf(x) === c.id)).map((c) => [c.en, c.el]) }; }) });
+        const chip = (x) => el('span', { class: 'bd-sn ' + x.state }, el('b', null, x.name),
+          el('em', null, x.state === 'on' ? (x.kinds.length ? x.kinds.map((k) => T(k[0], k[1])).join(' · ') : T('no reading shown here', 'καμία μέτρηση από όσες δείχνει ο πίνακας'))
+            : !x.seen ? T('never reported', 'δεν έχει στείλει ποτέ') : x.state === 'quiet' ? T('quiet for ' + span(now - x.seen), 'σιωπηλός εδώ και ' + span(now - x.seen)) : T('offline for ' + span(now - x.seen), 'εκτός εδώ και ' + span(now - x.seen))));
+        const count = (r) => T(r.n + ' linked · ' + r.on + ' online', r.n + ' συνδεδεμένοι · ' + r.on + ' σε λειτουργία');
+        const rows = m.rows.map((r) => {
+          const c = cols.find((x) => x.s.id === r.id);
+          return el('div', { class: 'bd-sr' },
+            el('div', { class: 'bd-sr-n' }, el('h3', null, r.name[0]), el('small', null, count(r))),
+            el('div', { class: 'bd-sr-s' }, r.sensors.length ? r.sensors.map(chip) : el('span', { class: 'muted' }, T('none', 'κανένας'))),
+            r.withValue && c && c.val != null
+              ? el('div', { class: 'bd-sr-v' }, el('b', null, c.txt), ' ' + c.unit, el('small', null, T((r.withValue === 1 ? 'from 1 sensor' : 'average of ' + r.withValue + ' sensors') + ' · newest ' + SC.ago(r.newest), (r.withValue === 1 ? 'από 1 αισθητήρα' : 'μέσος όρος ' + r.withValue + ' αισθητήρων') + ' · νεότερη ' + SC.ago(r.newest))))
+              : el('div', { class: 'bd-sr-why' }, el('b', null, T('No ' + C.en + ' reading. ', 'Χωρίς μέτρηση ' + C.el + '. ')), r.reason ? T(r.reason.text[0], r.reason.text[1]) : '',
+                r.reason && r.reason.last ? T(' Last heard ' + SC.ago(r.reason.last) + '.', ' Τελευταίο σήμα ' + SC.ago(r.reason.last) + '.') : ''));
+        });
+        const loose = m.loose.n ? el('div', { class: 'bd-sr loose' },
+          el('div', { class: 'bd-sr-n' }, el('h3', null, T('Linked to no school', 'Χωρίς σχολείο')), el('small', null, T(m.loose.n + (m.loose.n === 1 ? ' sensor · ' : ' sensors · ') + m.loose.on + ' online', m.loose.n + (m.loose.n === 1 ? ' αισθητήρας · ' : ' αισθητήρες · ') + m.loose.on + ' σε λειτουργία'))),
+          el('div', { class: 'bd-sr-s' }, m.loose.sensors.map(chip)),
+          el('div', { class: 'bd-sr-why soft' }, T('These count as online but stand in no school column: neither their name nor their group names a school city.', 'Μετρούν ως σε λειτουργία αλλά δεν ανήκουν σε στήλη σχολείου: ούτε το όνομα ούτε η ομάδα τους αναφέρει πόλη σχολείου.'))) : null;
+        fill(sensBody,
+          el('div', { class: 'bd-eb' }, T('Sensors by school · ' + C.en, 'Αισθητήρες ανά σχολείο · ' + C.el)),
+          el('p', { class: 'bd-mc-desc bd-sens-d' }, T('A school column is the average of its own sensors that sent ' + C.en + ' in the last ' + m.freshH + ' hours. Change the reading with the buttons above the map.', 'Η στήλη ενός σχολείου είναι ο μέσος όρος των δικών του αισθητήρων που έστειλαν ' + C.el + ' τις τελευταίες ' + m.freshH + ' ώρες. Άλλαξε τη μέτρηση με τα κουμπιά πάνω από τον χάρτη.')),
+          rows, loose,
+          el('p', { class: 'bd-sens-t' }, el('b', null, T(m.tally[0], m.tally[1])), ' ', T('Green: a reading in the last hour. Amber: quiet for over an hour. Red: nothing for over a day. Sensor names are the ones set in SenseCAP; no place is shown.', 'Πράσινο: μέτρηση την τελευταία ώρα. Κίτρινο: σιωπηλός πάνω από μία ώρα. Κόκκινο: τίποτα πάνω από μία μέρα. Τα ονόματα είναι όσα ορίστηκαν στο SenseCAP· δεν εμφανίζεται καμία θέση.')));
+        sensCard.hidden = false;
+      }
+
       const ringBody = el('div', null, loadingBox());
       const ringCard = el('section', { class: 'nm-card bd-br bd-ringcard', 'aria-label': T('Sensors online', 'Αισθητήρες σε λειτουργία') }, ringBody);
 
@@ -339,7 +376,7 @@
       const chartHead = el('div', { class: 'bd-ch' });
       const chartCard = el('section', { class: 'nm-card nm-card--glow bd-br bd-chartcard', 'aria-label': T('Last 24 hours', 'Τελευταίες 24 ώρες') }, chartHead, chartBox);
 
-      root.append(head, links, ticker, el('div', { class: 'bd-hero' }, mapCard, ringCard), kpis, chartCard);
+      root.append(head, links, ticker, el('div', { class: 'bd-hero' }, mapCard, ringCard), sensCard, kpis, chartCard);
 
       /* ---------- paint: freshness ---------- */
       function paintFresh() {
@@ -369,11 +406,11 @@
       /* ---------- paint: map ---------- */
       function paintMap() {
         if (!R.devices) return;
-        if (!R.devices.ok) { fill(mapMsg, errBox(T('The sensors could not be loaded, so the island has no readings. ', 'Δεν φορτώθηκαν οι αισθητήρες, οπότε το νησί δεν έχει μετρήσεις. ') + (R.devices.e && R.devices.e.message ? R.devices.e.message : ''))); mapBox.hidden = true; return; }
+        if (!R.devices.ok) { sensCard.hidden = true; fill(mapMsg, errBox(T('The sensors could not be loaded, so the island has no readings. ', 'Δεν φορτώθηκαν οι αισθητήρες, οπότε το νησί δεν έχει μετρήσεις. ') + (R.devices.e && R.devices.e.message ? R.devices.e.message : ''))); mapBox.hidden = true; return; }
         mapBox.hidden = false; fill(mapMsg, );
         const avail = CATS.filter((c) => midsOf(c.id).length);
         if (!avail.length) {
-          fill(chipsBox, ); mapDesc.textContent = '';
+          fill(chipsBox, ); mapDesc.textContent = ''; sensCard.hidden = true;
           mapBox.hidden = true; fill(valsList, );
           fill(mapMsg, el('div', { class: 'empty' }, devices().length ? T('The sensors report no temperature, humidity, CO2, PM2.5 or noise yet. When they do, a column per school appears here.', 'Οι αισθητήρες δεν στέλνουν ακόμα θερμοκρασία, υγρασία, CO2, PM2.5 ή θόρυβο. Όταν στείλουν, θα εμφανιστεί εδώ μία στήλη ανά σχολείο.') : T('No sensors are listed yet. When the sensor feed is connected, a column per school appears here.', 'Δεν έχουν καταχωριστεί ακόμα αισθητήρες. Όταν συνδεθεί η τροφοδοσία αισθητήρων, θα εμφανιστεί εδώ μία στήλη ανά σχολείο.')));
           return;
@@ -403,6 +440,7 @@
         const cy = val('cydom'), pts = cy && Array.isArray(cy.points) ? cy.points.filter((p) => fin(p.lat) && fin(p.lng)) : [];
         const hot = pts.filter((p) => fin(p.temp)).sort((a, b) => b.temp - a.temp)[0];
         drawIsland(mapSvg, cols, pts.map((p) => ({ lat: p.lat, lng: p.lng, hot: hot && p.id === hot.id })));
+        paintSens(C, cols, now);
       }
 
       function delayInfo() {

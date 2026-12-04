@@ -221,7 +221,7 @@
   // /site/pages/index.json (a tiny file the lead regenerates; see loadPagesIndex). Routes work for every id here, ready or not.
   // The menu follows the three kinds of tool (view, analyze, predict), then the place to build your own, then the classroom pages.
   const MENU = [
-    { items: [['home', 'globe', 'The whole project', 'Όλο το έργο'], ['about', 'flag', 'About the project', 'Σχετικά με το έργο']] },
+    { items: [['home', 'globe', 'Home', 'Αρχική'], ['about', 'flag', 'About the project', 'Σχετικά με το έργο']] },
     { sec: 'view', h: ['View', 'Προβολή'], items: [['layers', 'layers', 'Data layers', 'Στρώματα δεδομένων'], ['stack', 'layers', 'The data stack in 3D', 'Η στοίβα δεδομένων σε 3D'], ['vortex', 'db', 'Data Vortex', 'Data Vortex'], ['fieldwork', 'db', 'Explore source data', 'Διερεύνηση πηγών'], ['board', 'board', 'City board', 'Πίνακας πόλης'], ['city', 'globe', 'City centres in 3D', 'Κέντρα πόλεων σε 3D'], ['health', 'check', 'Data health', 'Υγεία δεδομένων'], ['city3d', 'globe', 'Cyprus 3D', 'Κύπρος 3D'], ['vehicles', 'bus', 'Vehicles', 'Οχήματα'], ['aircraft', 'plane', 'Aeroplanes over Cyprus', 'Αεροπλάνα πάνω από την Κύπρο'], ['weather', 'check', 'Met Office record', 'Μετεωρολογικό αρχείο'], ['brief', 'file', 'Morning brief', 'Πρωινή ενημέρωση'], ['timemachine', 'refresh', 'Time machine', 'Μηχανή του χρόνου'], ['bubbles', 'bars', 'Measurement bubbles', 'Φούσκες μετρήσεων'], ['school360', 'users', 'School 360', 'Σχολείο 360'], ['districts', 'bars', 'Districts and neighbourhoods', 'Επαρχίες και γειτονιές'], ['archive', 'layers', 'Data archive', 'Αρχείο δεδομένων'], ['feeds', 'sensor', 'Feed list', 'Λίστα πηγών'], ['warnings', 'mic', 'Warnings watch', 'Παρακολούθηση προειδοποιήσεων'], ['wall', 'db', 'Data Wall', 'Data Wall'], ['flow', 'db', 'Data Flow', 'Data Flow'], ['pack', 'db', 'Cyprus data', 'Δεδομένα Κύπρου'], ['live', 'db', 'Live Board', 'Live Board'], ['journey', 'db', 'Data Journey', 'Data Journey'], ['sitemap', 'globe', 'Site map', 'Χάρτης ιστοτόπου'], ['checkrun', 'db', 'Check run', 'Εκτέλεση ελέγχων'], ['gates', 'db', 'Data gates', 'Πύλες δεδομένων'], ['crew', 'db', 'AI at work', 'Η ΤΝ στη δουλειά'], ['drought', 'db', 'Drought watch', 'Παρακολούθηση ξηρασίας'], ['signals', 'globe', 'Signals over Cyprus', 'Σήματα πάνω από την Κύπρο']] },
     { sec: 'analyze', h: ['Analyze', 'Ανάλυση'], items: [['explore', 'search', 'Explore data', 'Εξερεύνηση'], ['versus', 'bars', 'City vs city', 'Πόλη με πόλη'], ['changed', 'refresh', 'What changed since yesterday', 'Τι άλλαξε από χθες'], ['radar', 'sensor', 'Event radar', 'Ραντάρ γεγονότων'], ['alerts', 'bell', 'Alerts', 'Ειδοποιήσεις'], ['claims', 'check', 'Claim check', 'Έλεγχος ισχυρισμού'], ['beforeafter', 'refresh', 'Before and after', 'Πριν και μετά'], ['askmap', 'map', 'Ask the map', 'Ρώτα τον χάρτη'], ['vent', 'bolt', 'Ventilation coach', 'Οδηγός αερισμού'], ['mirror', 'users', 'Mirror', 'Καθρέφτης'], ['council', 'shield', 'Council room', 'Αίθουσα συμβουλίου'], ['research', 'search', 'Research', 'Έρευνα'], ['reports', 'file', 'Reports', 'Αναφορές']] },
     { sec: 'predict', h: ['Predict', 'Πρόβλεψη'], items: [['forecast', 'check', 'Forecast against reality', 'Πρόβλεψη και πραγματικότητα'], ['whatif', 'refresh', 'What-if', 'Σενάρια'], ['watch', 'bell', 'My watch', 'Η παρακολούθησή μου'], ['experiment', 'flag', 'Experiment builder', 'Σχεδίασε ένα πείραμα']] },
@@ -409,6 +409,19 @@
     return s;
   }
 
+  /* The main tools of each group: the same picks lead the home page. Every other page of a group sits behind its "All ... tools" button. */
+  const MAIN = { view: ['board', 'layers', 'city3d', 'weather'], analyze: ['explore', 'changed', 'vent', 'claims'], build: ['workshop', 'start'], class: ['join', 'schools', 'lessons'] };
+  SC.mainTools = (sec) => (MAIN[sec] || []).filter((id) => isReady(id));
+  const menuOpen = new Set(String(store.get('sc.menu.open') || '').split(',').filter(Boolean));
+  function setMenuGroup(sec, on) {
+    if (on) menuOpen.add(sec); else menuOpen.delete(sec);
+    store.set('sc.menu.open', [...menuOpen].join(','));
+    document.querySelectorAll('a.nm-side-a[data-more="' + sec + '"]').forEach((a) => { a.hidden = !on; });
+    const b = document.querySelector('.sm-more[data-sec="' + sec + '"]'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  // for the guide: make a menu link visible before pointing at it
+  SC.revealMenu = (id) => { const a = document.querySelector('a.nm-side-a[data-id="' + String(id).replace(/[^a-z0-9_-]/gi, '') + '"]'); if (a && a.hidden && a.dataset.more) setMenuGroup(a.dataset.more, true); };
+
   function buildMenu(active) {
     const side = document.getElementById('side');
     side.className = 'nm-side';
@@ -425,9 +438,22 @@
       const items = g.items.filter((it) => showable(it[0]));
       if (!items.length) return;
       if (g.h) nav.append(SC.el('div', { class: 'nm-side-h' + (g.sec ? ' sec-' + g.sec : '') }, SC.t(g.h[0], g.h[1])));
-      items.forEach(([id, ic, en, el]) => { if (id === 'join' && SC.account) { en = 'My account'; el = 'Ο λογαριασμός μου'; } nav.append(SC.el('a', { class: 'nm-side-a' + (id === active ? ' on' : ''), href: id === 'home' ? '#/' : '#/' + id, 'data-id': id, 'aria-current': id === active ? 'page' : null }, SC.icon(ic), SC.el('span', null, SC.t(en, el)))); });
+      /* A group shows its main tools; the others wait behind one "All ... tools" button. They stay in the page (hidden), so the guide and the search still find them. */
+      const main = MAIN[g.sec], lead = main ? main.map((id) => items.find((it) => it[0] === id)).filter(Boolean) : items;
+      const rest = main ? items.filter((it) => lead.indexOf(it) < 0) : [];
+      const open = rest.length && (menuOpen.has(g.sec) || rest.some((it) => it[0] === active));
+      const link = ([id, ic, en, el], more) => { if (id === 'join' && SC.account) { en = 'My account'; el = 'Ο λογαριασμός μου'; } return SC.el('a', { class: 'nm-side-a' + (id === active ? ' on' : ''), href: id === 'home' ? '#/' : '#/' + id, 'data-id': id, 'data-more': more ? g.sec : null, hidden: more && !open ? '' : null, 'aria-current': id === active ? 'page' : null }, SC.icon(ic), SC.el('span', null, SC.t(en, el))); };
+      lead.forEach((it) => nav.append(link(it, false)));
+      if (rest.length) {
+        const name = SC.t(g.h[0], g.h[1]);
+        const b = SC.el('button', { class: 'sm-more', type: 'button', 'data-sec': g.sec, 'aria-expanded': open ? 'true' : 'false', onclick: () => setMenuGroup(g.sec, b.getAttribute('aria-expanded') !== 'true') },
+          SC.el('span', null, SC.t('All ' + name + ' tools', 'Όλα τα εργαλεία: ' + name)), SC.el('i', null, String(lead.length + rest.length)));
+        nav.append(b);
+        rest.forEach((it) => nav.append(link(it, true)));
+      }
     });
     side.append(nav);
+    if (isReady('sitemap')) side.append(SC.el('a', { class: 'sm-all', href: '#/sitemap' }, SC.t('Every page (site map)', 'Κάθε σελίδα (χάρτης ιστοτόπου)')));
     side.append(SC.el('a', { class: 'sm-ask' + (active === 'ask' ? ' on' : ''), href: '#/ask', 'data-id': 'ask-link' }, SC.icon('sparkle'), SC.el('span', null, SC.t('Ask Kleanthis', 'Ρώτα τον Κλεάνθη'), SC.el('small', null, SC.t('opens full screen', 'ανοίγει σε πλήρη οθόνη')))));
     const A = SC.me || SC.account;
     const initials = A ? String((A.name || 'A').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('')).toUpperCase() || 'A' : 'SC';
@@ -535,28 +561,66 @@
   SC.openPalette = openPalette;
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
 
-  /* ---------- tour mode ---------- */
-  // The six steps of the pictures. Council room stands in as "Live map" until the council page exists.
-  const TOUR_WANT = ['city3d', 'board', 'weather', 'explore', 'council', 'ask'];
-  function tourSteps() { const out = []; TOUR_WANT.forEach((id) => { if (isReady(id)) out.push(id); }); return out; }
+  /* ---------- the tour: one question followed from start to finish ---------- */
+  // A reviewer found the old tour (six pages in a row) confusing. This one answers one question, and each step asks the visitor to do one thing.
+  // A step: [page id, title, what to do]. The visitor's school is kept and named in the steps. No page is changed by the tour; it only says where to look.
+  const TOUR_Q = ['Is the air in my classroom all right now?', 'Είναι καλός ο αέρας στην τάξη μου τώρα;'];
+  const TOUR_PLAN = [
+    ['schools', ['Pick your school', 'Διάλεξε το σχολείο σου'], ['Choose your school in the tour bar. On this page you can see its teams and its sensors.', 'Διάλεξε το σχολείο σου στη γραμμή της ξενάγησης. Σε αυτή τη σελίδα βλέπεις τις ομάδες και τους αισθητήρες του.']],
+    ['board', ['Read its CO2 now', 'Διάβασε το CO2 του τώρα'], ['Press CO2 above the map and find {school}. Under the map, "Sensors by school" shows which sensor sent the number and when, or why there is none.', 'Πάτησε CO2 πάνω από τον χάρτη και βρες: {school}. Κάτω από τον χάρτη, το "Αισθητήρες ανά σχολείο" δείχνει ποιος αισθητήρας έστειλε τον αριθμό και πότε, ή γιατί δεν υπάρχει.']],
+    ['explore', ['See the whole day', 'Δες όλη τη μέρα'], ['Choose a sensor of {school} and CO2, and look at the line over today. When was it highest?', 'Διάλεξε έναν αισθητήρα από: {school} και το CO2, και δες τη γραμμή της ημέρας. Πότε ήταν πιο ψηλά;']],
+    ['vent', ['Decide what to do', 'Αποφάσισε τι θα κάνεις'], ['Read what the coach says about opening the windows, and the rule it uses.', 'Διάβασε τι λέει ο οδηγός για το άνοιγμα των παραθύρων και ποιον κανόνα χρησιμοποιεί.']],
+    ['explore', ['Take the numbers', 'Πάρε τους αριθμούς'], ['Download the values behind the chart. When you write your answer, give the sensor and the time of each number.', 'Κατέβασε τις τιμές πίσω από το γράφημα. Όταν γράψεις την απάντησή σου, δώσε τον αισθητήρα και την ώρα κάθε αριθμού.']],
+  ];
+  const tourPlanNow = () => TOUR_PLAN.filter((st) => isReady(st[0]));
+  function tourSteps() { return tourPlanNow().map((st) => st[0]); }
   SC.tourSteps = tourSteps;
+  SC.tourPlan = () => tourPlanNow().map((st) => ({ id: st[0], title: SC.t(st[1][0], st[1][1]) }));
+  SC.tourQuestion = () => SC.t(TOUR_Q[0], TOUR_Q[1]);
   let tourOn = store.get('sc.tour') === '1', tourBar = null;
+  let tourI = Math.max(0, parseInt(store.get('sc.tour.i'), 10) || 0);
+  let tourSchools = null;      // the four schools, in the project's own words (/site/project.js)
+  function tourGo(n) {
+    const P = tourPlanNow(); if (!P.length) return;
+    tourI = Math.max(0, Math.min(P.length - 1, n)); store.set('sc.tour.i', String(tourI));
+    const want = '#/' + P[tourI][0];
+    if (location.hash !== want) location.hash = want; else drawTour();
+  }
   function drawTour() {
     if (tourBar) { tourBar.remove(); tourBar = null; }
+    document.body.classList.toggle('touring', tourOn);
     const card = document.getElementById('tour-card');
     if (card) { card.classList.toggle('on', tourOn); card.setAttribute('aria-checked', tourOn ? 'true' : 'false'); }
     if (!tourOn) return;
-    const TOUR = tourSteps(), i = TOUR.indexOf(current().id);
-    const step = (d) => { const n = Math.max(0, Math.min(TOUR.length - 1, (i < 0 ? -1 : i) + d)); location.hash = '#/' + TOUR[n]; };
+    const P = tourPlanNow(); if (!P.length) return;
+    if (tourI > P.length - 1) tourI = P.length - 1;
+    const st = P[tourI], here = current().id === st[0];
+    const school = store.get('sc.tour.school') || '';
+    const fill = (text) => text.replace('{school}', school || SC.t('your school', 'το σχολείο σου'));
+    const pick = SC.el('select', { class: 'tour-pick', 'aria-label': SC.t('Your school', 'Το σχολείο σου'), onchange: (e) => { store.set('sc.tour.school', e.target.value); drawTour(); } },
+      SC.el('option', { value: '' }, SC.t('Choose your school…', 'Διάλεξε το σχολείο σου…')),
+      (tourSchools || []).map((n) => SC.el('option', { value: n, selected: n === school ? '' : null }, n)));
     tourBar = SC.el('div', { class: 'tour', role: 'region', 'aria-label': SC.t('Tour', 'Ξενάγηση') },
-      SC.el('span', null, i < 0 ? SC.t('Tour mode', 'Λειτουργία ξενάγησης') : SC.el('span', null, SC.t('Step ', 'Βήμα '), SC.el('b', null, (i + 1) + '/' + TOUR.length), ' · ' + SC.t(labelOf[TOUR[i]][0], labelOf[TOUR[i]][1]))),
-      SC.el('button', { class: 'nm-btn', type: 'button', disabled: i === 0, onclick: () => step(-1) }, SC.t('Back', 'Πίσω')),
-      SC.el('button', { class: 'nm-btn nm-btn--primary', type: 'button', disabled: i === TOUR.length - 1, onclick: () => step(1) }, i < 0 ? SC.t('Start', 'Έναρξη') : SC.t('Next', 'Επόμενο')),
-      SC.el('button', { class: 'nm-btn nm-btn--ghost', type: 'button', 'aria-label': SC.t('Leave the tour', 'Έξοδος από την ξενάγηση'), onclick: toggleTour }, SC.icon('close', 16)));
+      SC.el('div', { class: 'tour-top' },
+        SC.el('b', { class: 'tour-q' }, SC.t(TOUR_Q[0], TOUR_Q[1])),
+        SC.el('span', { class: 'tour-dots', 'aria-hidden': 'true' }, P.map((x, k) => SC.el('i', { class: k <= tourI ? 'd' : null }))),
+        SC.el('span', { class: 'tour-n' }, SC.t('Step ' + (tourI + 1) + ' of ' + P.length, 'Βήμα ' + (tourI + 1) + ' από ' + P.length) + (school ? ' · ' + school : '')),
+        SC.el('span', { class: 'tour-btns' },
+          SC.el('button', { class: 'nm-btn', type: 'button', disabled: tourI === 0, onclick: () => tourGo(tourI - 1) }, SC.t('Back', 'Πίσω')),
+          tourI === P.length - 1
+            ? SC.el('button', { class: 'nm-btn nm-btn--primary', type: 'button', onclick: toggleTour }, SC.t('Finish', 'Τέλος'))
+            : SC.el('button', { class: 'nm-btn nm-btn--primary', type: 'button', onclick: () => tourGo(tourI + 1) }, SC.t('Next', 'Επόμενο')),
+          SC.el('button', { class: 'nm-btn nm-btn--ghost', type: 'button', 'aria-label': SC.t('Leave the tour', 'Έξοδος από την ξενάγηση'), onclick: toggleTour }, SC.icon('close', 16)))),
+      SC.el('div', { class: 'tour-do' },
+        SC.el('b', null, SC.t(st[1][0], st[1][1]) + '. '),
+        here ? SC.el('span', null, fill(SC.t(st[2][0], st[2][1])))
+          : SC.el('span', null, SC.t('This step is on another page. ', 'Αυτό το βήμα είναι σε άλλη σελίδα. '), SC.el('a', { href: '#/' + st[0] }, SC.t('Go to the step', 'Πήγαινε στο βήμα'))),
+        tourI === 0 || !school ? pick : null));
     document.body.append(tourBar);
+    if (!tourSchools && SC.project) SC.project().then((Pj) => { const list = Pj && Array.isArray(Pj.schools) ? Pj.schools.map((x) => (x && x.name ? (Array.isArray(x.name) ? SC.t(x.name[0], x.name[1]) : String(x.name)) : '')).filter(Boolean) : []; if (list.length && !tourSchools) { tourSchools = list; if (tourOn) drawTour(); } }).catch(() => {});
   }
-  function toggleTour() { tourOn = !tourOn; store.set('sc.tour', tourOn ? '1' : '0'); drawTour(); }
-  SC.startTour = () => { tourOn = true; store.set('sc.tour', '1'); location.hash = '#/' + tourSteps()[0]; drawTour(); };
+  function toggleTour() { tourOn = !tourOn; store.set('sc.tour', tourOn ? '1' : '0'); if (tourOn) { tourI = 0; store.set('sc.tour.i', '0'); tourGo(0); } drawTour(); }
+  SC.startTour = () => { tourOn = true; store.set('sc.tour', '1'); tourGo(0); drawTour(); };
 
   /* ---------- welcome pop-up (picture 03) ---------- */
   function welcome(force, demo) {

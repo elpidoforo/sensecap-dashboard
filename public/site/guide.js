@@ -59,7 +59,9 @@
   function nodeOf(id) {
     if (!targets.has(id)) return null;
     if (!id.startsWith('nav:')) return targets.get(id);
-    return [...document.querySelectorAll('a.nm-side-a[data-id]')].find((a) => 'nav:' + String(a.getAttribute('data-id')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) === id) || null;
+    const a = [...document.querySelectorAll('a.nm-side-a[data-id]')].find((x) => 'nav:' + String(x.getAttribute('data-id')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) === id) || null;
+    if (a && a.hidden && SC.revealMenu) SC.revealMenu(a.getAttribute('data-id'));   /* a tool behind an "All tools" button: open its group first */
+    return a;
   }
 
   // Kleanthis's face: a drawing of an invented character, not a real person. It is decoration (the words beside it carry the name).

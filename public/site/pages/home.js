@@ -204,14 +204,14 @@
       pageHead.append(tagRow);
 
       /* ---------- tour route ---------- */
-      const steps = tourIds().filter((id) => TOUR_LABEL[id]);
+      const plan = SC.tourPlan ? SC.tourPlan() : [];
       const routeKids = [];
-      steps.forEach((id, i) => {
+      plan.forEach((st, i) => {
         if (i) routeKids.push(el('em', { 'aria-hidden': 'true' }, '›'));
-        routeKids.push(el('a', { class: 'hm-step', href: link(id) }, el('i', null, i + 1), TOUR_LABEL[id]));
+        routeKids.push(el('span', { class: 'hm-step' }, el('i', null, i + 1), st.title));
       });
       const route = el('div', { class: 'hm-route' },
-        el('span', { class: 'hm-rl' }, T('Tour mode', 'Ξενάγηση')),
+        el('span', { class: 'hm-rl' }, SC.tourQuestion ? SC.tourQuestion() : T('Tour', 'Ξενάγηση')),
         el('div', { class: 'hm-steps' }, routeKids),
         el('button', { type: 'button', class: 'nm-btn nm-btn--primary hm-go', onclick: () => SC.startTour() },
           sv('svg', { viewBox: '0 0 12 12', fill: 'currentColor', 'aria-hidden': 'true' }, sv('path', { d: 'M2 1l9 5-9 5z' })), T('Start', 'Ξεκινήστε')));
@@ -245,8 +245,8 @@
         el('div', { class: 'hm3-cols' }, secs.filter((x) => x.id !== 'build').map((sc) => el('div', { class: 'hm3-sec sec-' + sc.id },
           el('div', { class: 'hm3-h' }, el('h2', null, sc.name), el('span', { class: 'hm3-n' }, T(sc.items.length + ' tools', sc.items.length + ' εργαλεία'))),
           el('p', { class: 'hm3-q' }, SEC_Q[sc.id] || ''),
-          sc.items.slice(0, 6).map(toolRow),
-          null))),
+          (SC.mainTools && SC.mainTools(sc.id).length ? SC.mainTools(sc.id) : sc.items.slice(0, 4)).map(toolRow),
+          sc.items.length > 4 ? el('button', { type: 'button', class: 'hm3-all', onclick: () => { const b = document.getElementById('hm-all-tools'); if (b) b.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, T('All ' + sc.items.length + ' ' + sc.name + ' tools', 'Και τα ' + sc.items.length + ' εργαλεία: ' + sc.name)) : null))),
         el('div', { class: 'hm3-build' },
           el('div', null, el('h2', null, T('Build your own tool', 'Φτιάξε το δικό σου εργαλείο')),
             el('p', { class: 'hm3-q' }, T('Drag boxes from all three sections, join them and test the tool on real data. A tool is a list of choices, never code.', 'Σύρε κουτιά και από τα τρία μέρη, ένωσέ τα και δοκίμασε το εργαλείο σε πραγματικά δεδομένα. Ένα εργαλείο είναι μια λίστα επιλογών, ποτέ κώδικας.')),
@@ -371,7 +371,7 @@
       ].map(([ic, b, rest]) => el('div', { class: 'hm-lg' }, ic, el('span', null, el('b', null, b), rest))));
 
       const status = el('div');
-      const sec = el('section', { class: 'hm-sec' },
+      const sec = el('section', { class: 'hm-sec', id: 'hm-all-tools' },
         el('div', { class: 'hm-wins-head' },
           el('div', null, el('div', { class: 'eyebrow' }, T('Every tool of the project', 'Κάθε εργαλείο του έργου')), el('h2', null, T('Open any box', 'Ανοίξτε όποιο πλαίσιο θέλετε'))),
           el('p', null, T('Click a tool to open its page. The numbers in the boxes are live; the dim pictures only show what a page holds.', 'Πατήστε ένα εργαλείο για να ανοίξει η σελίδα του. Οι αριθμοί στα πλαίσια είναι ζωντανοί· οι αχνές εικόνες δείχνουν μόνο τι περιέχει μια σελίδα.'))),
@@ -428,7 +428,7 @@
         stackIO.observe(stackCard);
       } else { timers.push(setTimeout(startStack, 4000)); }
 
-      // The page reads: the live core, then the island with the schools, then the stack in 3D, then the tools.
+      // The page reads: the mission, then the three kinds of tool (a reviewer asked for them right after the introduction), then the heading, the live core, the island, the stack in 3D and every tool by stage.
       // The mission comes first: why the site exists, the vision and what the visitor is asked to do. The words are the project's own (/site/project.js).
       const mission = el('section', { class: 'nm-card hm-mission', hidden: true, 'aria-labelledby': 'hm-mission-h' });
       SC.project().then((P) => {
@@ -438,10 +438,12 @@
           el('h2', { id: 'hm-mission-h' }, T(M.title[0], M.title[1])),
           el('p', { class: 'hm-mission-tag' }, T(M.tag[0], M.tag[1])),
           el('dl', null, SC.missionLines(P).map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v)))),
-          el('a', { class: 'nm-btn', href: '#/about' }, T('Read about the project', 'Διάβασε για το έργο')));
+          el('div', { class: 'hm-mission-go' },
+            el('button', { type: 'button', class: 'nm-btn nm-btn--primary', onclick: () => SC.startTour() }, T('Take the tour: one question, ' + plan.length + ' steps', 'Ξενάγηση: μία ερώτηση, ' + plan.length + ' βήματα')),
+            el('a', { class: 'nm-btn', href: '#/about' }, T('Read about the project', 'Διάβασε για το έργο'))));
         mission.hidden = false;
       });
-      const hm = el('div', { class: 'hm' }, el('div', { class: 'hm-sky', 'aria-hidden': 'true' }), mission, head, route, coreSlot, stage, list, status, legend, stackSec, three, sec);
+      const hm = el('div', { class: 'hm' }, el('div', { class: 'hm-sky', 'aria-hidden': 'true' }), mission, three, head, route, coreSlot, stage, list, status, legend, stackSec, sec);
       root.append(hm);
 
       /* ---------- layout: ring, chevrons, travelling dots and the light pillars ---------- */
