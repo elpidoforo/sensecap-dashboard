@@ -1,12 +1,20 @@
 {
  "id": "checks",
- "recorded": "2026-12-04T15:25:03.248Z",
- "commit": "1260b95",
+ "recorded": "2026-12-08T12:20:40.174Z",
+ "commit": "e241b50",
  "scope": [
   "The widget tests in tests/viz. Other tests of the site (pages in a real browser, the guide, the server) are not part of this file.",
   "Οι έλεγχοι των γραφικών στο tests/viz. Άλλοι έλεγχοι του ιστοτόπου (σελίδες σε πραγματικό φυλλομετρητή, ο οδηγός, ο διακομιστής) δεν είναι σε αυτό το αρχείο."
  ],
  "runs": [
+  {
+   "id": "airlinks",
+   "file": "tests/viz/airlinks_test.js",
+   "passed": 30,
+   "failed": 0,
+   "exit": 0,
+   "failures": []
+  },
   {
    "id": "argo",
    "file": "tests/viz/argo_test.js",

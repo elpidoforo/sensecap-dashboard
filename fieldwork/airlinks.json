@@ -1,0 +1,2079 @@
+{
+  "title": "Air, energy and health in Cyprus: published figures",
+  "retrievedAt": "2026-12-08",
+  "note": "Figures read from the named public pages by research assistants on the date above. Each item says whether it was read once or twice. Nothing here is measured by Kleanthis.",
+  "sources": [
+    {
+      "id": "etc-he-2025-8",
+      "name": "ETC HE Report 2025/8: Assessing the environmental burden of disease related to air pollution in Europe in 2023 (Annex 3 and Annex 4 tables)",
+      "publisher": "European Topic Centre on Human Health and the Environment, for the European Environment Agency",
+      "url": "https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2025-8-assessing-the-environmental-burden-of-disease-related-to-air-pollution-in-europe-in-2023/@@download/file/etc-he-report-2025-8-soares.pdf",
+      "licence": "not stated",
+      "covers": "Deaths and years of life lost attributable to PM2.5, NO2 and O3 in Cyprus in 2023; method (relative risks, counterfactual levels, ages)"
+    },
+    {
+      "id": "eea-country-facts-2025",
+      "name": "Air pollution country fact sheets 2025: quick country facts",
+      "publisher": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/topics/in-depth/air-pollution/air-pollution-country-fact-sheets-2025/quick-country-facts",
+      "licence": "not stated",
+      "covers": "Cyprus PM2.5 death rate per 100,000 people aged 30 and over, 2005 and 2023"
+    },
+    {
+      "id": "eea-method-note-2026",
+      "name": "Explanatory note: methodological updates in the 2026 assessment of the burden of disease from air pollution in Europe",
+      "publisher": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/topics/in-depth/air-pollution/explanatory-note-methodological-updates-in-the-2026-assessment-of-the-burden-of-disease-from-air-pollution-in-europe",
+      "licence": "not stated",
+      "covers": "Method change in the 2026 assessment (relative risk 1.10, ages 25 and over, no direct comparison with earlier values)"
+    },
+    {
+      "id": "eionet-nuts2024",
+      "name": "Vocabulary: Nomenclature of territorial units for statistics, version NUTS 2024",
+      "publisher": "Eionet Data Dictionary (European Environment Agency)",
+      "url": "https://dd.eionet.europa.eu/vocabulary/common/nuts2024/view?page=10",
+      "licence": "not stated",
+      "covers": "NUTS codes of Cyprus"
+    },
+    {
+      "id": "cystat-demography-2023",
+      "name": "Demographic Statistics 2023 (press release of 15 January 2025)",
+      "publisher": "Statistical Service of Cyprus (CYSTAT), via the Press and Information Office",
+      "url": "https://pio.gov.cy/en/press-releases-article.html?id=46176",
+      "licence": "not stated",
+      "covers": "Deaths in the Government-controlled area, 2022 and 2023"
+    },
+    {
+      "id": "cystat-health-2022",
+      "name": "Health and Hospital Statistics 2022 (press release of 30 May 2024)",
+      "publisher": "Statistical Service of Cyprus (CYSTAT), via the Press and Information Office",
+      "url": "https://pio.gov.cy/en/press-releases-article.html?id=41949",
+      "licence": "not stated",
+      "covers": "Deaths recorded in the cause-of-death register, 2022"
+    },
+    {
+      "id": "hmu-causes-2020",
+      "name": "Αιτίες Θανάτου 2020 (Causes of Death 2020), first edition; copy hosted by a news site",
+      "publisher": "Ministry of Health of Cyprus, Health Monitoring Unit",
+      "url": "https://www.offsite.com.cy/sites/default/files/2022-05/%CE%91%CE%B9%CF%84%CE%AF%CE%B5%CF%82%20%CE%98%CE%B1%CE%BD%CE%AC%CF%84%CE%BF%CF%85%202020_%CF%80%CF%81%CF%8E%CF%84%CE%B7%20%CE%AD%CE%BA%CE%B4%CE%BF%CF%83%CE%B7.pdf",
+      "licence": "not stated",
+      "covers": "Total deaths and deaths by cause in Cyprus, 2020"
+    },
+    {
+      "id": "cystat-census-2021",
+      "name": "Census of Population and Housing 2021: final results (announcement of 9 August 2024)",
+      "publisher": "Statistical Service of Cyprus (CYSTAT), via the Press and Information Office",
+      "url": "https://pio.gov.cy/en/press-releases-article.html?id=43268",
+      "licence": "not stated",
+      "covers": "Residents by district on 1 October 2021 (Government-controlled area)"
+    },
+    {
+      "id": "eac-stations",
+      "name": "Power Plant Capacity and power station pages (Vasilikos, Dhekelia, Moni)",
+      "publisher": "Electricity Authority of Cyprus (EAC)",
+      "url": "https://www.eac.com.cy/en/generation/power-plant-capacity/",
+      "licence": "not stated",
+      "covers": "Installed capacity, unit types and fuels of the three EAC power stations"
+    },
+    {
+      "id": "eac-generation-2016",
+      "name": "Generation (older EAC page)",
+      "publisher": "Electricity Authority of Cyprus (EAC)",
+      "url": "https://www.eac.com.cy/EN/EAC/Operations/Pages/Generation.aspx",
+      "licence": "not stated",
+      "covers": "Electricity generated per power station in 2016"
+    },
+    {
+      "id": "eac-sustainability-2024",
+      "name": "Έκθεση Αειφόρου Ανάπτυξης 2024 (Sustainability Report 2024), section 4.3.1",
+      "publisher": "Electricity Authority of Cyprus (EAC)",
+      "url": "https://eac.com.cy/EL/EAC/Sustainability/PublishingImages/Pages/SustainabilityReports/%ce%95%ce%9a%ce%98%ce%95%ce%a3%ce%97%20%ce%91%ce%95%ce%99%ce%a6%ce%9f%ce%a1%ce%9f%ce%a5%20%ce%91%ce%9d%ce%91%ce%a0%ce%a4%ce%a5%ce%9e%ce%97%ce%a3%202024.pdf",
+      "licence": "not stated",
+      "covers": "CO2 per power station, total CO2, generation and t CO2/MWh, 2022 to 2024"
+    },
+    {
+      "id": "eac-sustainability-2023",
+      "name": "EAC's Sustainable Development Report 2023, table Greenhouse generation emissions",
+      "publisher": "Electricity Authority of Cyprus (EAC)",
+      "url": "https://eac.com.cy/EN/EAC/Sustainability/PublishingImages/Pages/SustainabilityReports/EAC%27s%20sustainable%20development%20report_2023.pdf",
+      "licence": "not stated",
+      "covers": "CO2 per power station, total CO2, generation and t CO2/MWh, 2021 to 2023"
+    },
+    {
+      "id": "tsoc-capacity",
+      "name": "Daily available capacity (installed capacity by technology)",
+      "publisher": "Transmission System Operator Cyprus (TSOC)",
+      "url": "https://tsoc.org.cy/electrical-system/daily-available-capacity/",
+      "licence": "not stated",
+      "covers": "Installed wind, photovoltaic and biomass capacity on the date shown on the page"
+    },
+    {
+      "id": "eea-intensity",
+      "name": "Greenhouse gas emission intensity of electricity generation, country level (chart data file)",
+      "publisher": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/analysis/maps-and-charts/co2-emission-intensity-15/@@download/file",
+      "licence": "not stated on the file; EEA reuse with source credit",
+      "covers": "Cyprus, grams of CO2 equivalent per kWh, 1990 to 2022"
+    },
+    {
+      "id": "cera-2021",
+      "name": "CERA Annual Report 2021",
+      "publisher": "Cyprus Energy Regulatory Authority (CERA)",
+      "url": "https://publications.gov.cy/assets/user/publications/2023/2023_91/HTML/81/",
+      "licence": "not stated",
+      "covers": "Total gross electricity generated in 2021"
+    },
+    {
+      "id": "irena-profile",
+      "name": "Renewable energy statistical profile: Cyprus (31 July 2024)",
+      "publisher": "International Renewable Energy Agency (IRENA)",
+      "url": "https://www.irena.org/IRENADocuments/Statistical_Profiles/Europe/Cyprus_Europe_RE_SP.pdf",
+      "licence": "IRENA terms",
+      "covers": "Electricity generation in 2022"
+    },
+    {
+      "id": "cera-2023",
+      "name": "CERA Annual Report 2023",
+      "publisher": "Cyprus Energy Regulatory Authority (CERA)",
+      "url": "https://www.cera.org.cy/Templates/00001/data/ektheseis/2023_en.pdf",
+      "licence": "not stated",
+      "covers": "Total gross electricity generated in 2023"
+    },
+    {
+      "id": "dli-report-2018",
+      "name": "Ετήσια Τεχνική Έκθεση Ποιότητας Αέρα 2018 (Annual Technical Report Air Quality 2018)",
+      "publisher": "Department of Labour Inspection, Ministry of Labour and Social Insurance of Cyprus",
+      "url": "https://www.mlsi.gov.cy/mlsi/dli/dliup.nsf/All/71617B41D48DDCD7C225856600337894/$file/Ekthesi20200511.pdf",
+      "licence": "not stated",
+      "covers": "Station list (Table 2), NO2 and O3 annual means 2018 (Figures 4 and 7), PM10 exceedances before and after natural-source deduction (Table 4)"
+    },
+    {
+      "id": "dli-dust-leaflet",
+      "name": "Επεισόδια σκόνης στην Κύπρο (Dust episodes in Cyprus), leaflet",
+      "publisher": "Department of Labour Inspection, Ministry of Labour and Social Insurance of Cyprus",
+      "url": "https://www.mlsi.gov.cy/mlsi/dli/dliup.nsf/All/211FE258FBCDBE79C22588480037A053/$file/Epeisodia_skonis_stin_Kypro.pdf",
+      "licence": "not stated",
+      "covers": "Rule for issuing a dust announcement; PM10 level bands"
+    },
+    {
+      "id": "who-aqg-2021",
+      "name": "WHO global air quality guidelines 2021 (guideline levels as listed on the WHO page Types of pollutants)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/teams/environment-climate-change-and-health/air-quality-and-health/health-impacts/types-of-pollutants",
+      "licence": "not stated",
+      "covers": "Guideline levels for PM2.5, PM10 and NO2; the ozone peak-season level of 60 µg/m³ was read in etc-he-2025-8 and on dieselnet.com/news/2021/09who.php"
+    },
+    {
+      "id": "eu-2024-2881",
+      "name": "Directive (EU) 2024/2881 on ambient air quality and cleaner air for Europe (recast), Annex I",
+      "publisher": "European Union, Official Journal",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202402881",
+      "licence": "EU law, reusable",
+      "covers": "EU limit values in force now (Annex I Table 2) and from 1 January 2030 (Table 1)"
+    },
+    {
+      "id": "cy-nir-2026",
+      "name": "Cyprus National Greenhouse Gas Inventory 2026 (ES Table 3 and Annex tables A5.1.1 to A5.1.4)",
+      "publisher": "Department of Environment, Republic of Cyprus (submitted to the UNFCCC)",
+      "url": "https://unfccc.int/sites/default/files/resource/Cyprus%20NIR2026.pdf",
+      "licence": "not stated",
+      "covers": "National emissions of NOx, CO, NMVOC and SOx, 1990 to 2024, and selected source categories"
+    }
+  ],
+  "health": {
+    "burden": [
+      {
+        "year": 2023,
+        "pollutant": "pm25",
+        "deaths": 612,
+        "lo": 468,
+        "hi": 682,
+        "yll": 6579,
+        "ages": "30+",
+        "src": "etc-he-2025-8",
+        "read": "twice"
+      },
+      {
+        "year": 2023,
+        "pollutant": "no2",
+        "deaths": 244,
+        "lo": 124,
+        "hi": 475,
+        "yll": 2622,
+        "ages": "30+",
+        "src": "etc-he-2025-8",
+        "read": "twice"
+      },
+      {
+        "year": 2023,
+        "pollutant": "o3",
+        "deaths": 82,
+        "lo": 0,
+        "hi": 160,
+        "yll": 888,
+        "ages": "25+",
+        "src": "etc-he-2025-8",
+        "read": "twice"
+      }
+    ],
+    "burdenNote": [
+      "The three numbers overlap and must not be added together. They all come from the 2025 assessment (data year 2023).",
+      "Οι τρεις αριθμοί επικαλύπτονται και δεν πρέπει να προστίθενται. Προέρχονται όλοι από την αξιολόγηση του 2025 (έτος δεδομένων 2023)."
+    ],
+    "rate": [
+      {
+        "year": 2005,
+        "pollutant": "pm25",
+        "per100k": 194.9,
+        "ages": "30+",
+        "src": "eea-country-facts-2025",
+        "read": "twice"
+      },
+      {
+        "year": 2023,
+        "pollutant": "pm25",
+        "per100k": 71.5,
+        "ages": "30+",
+        "src": "eea-country-facts-2025",
+        "read": "twice"
+      }
+    ],
+    "method": {
+      "rr": 1.08,
+      "per": 10,
+      "unit": "µg/m³",
+      "counterfactual": 5,
+      "ages": "30+",
+      "text": [
+        "The estimate counts deaths of people aged 30 and over that are linked to breathing fine particles (PM2.5) for many years. It assumes that for every extra 10 µg/m³ of PM2.5 the risk of death is multiplied by 1.08, and it counts only the pollution above 5 µg/m³, the level recommended by the World Health Organization. The low and high values show only how uncertain that risk number is.",
+        "Η εκτίμηση μετρά τους θανάτους ανθρώπων ηλικίας 30 ετών και άνω που συνδέονται με την εισπνοή λεπτών σωματιδίων (PM2.5) για πολλά χρόνια. Υποθέτει ότι για κάθε επιπλέον 10 µg/m³ PM2.5 ο κίνδυνος θανάτου πολλαπλασιάζεται επί 1,08 και μετρά μόνο τη ρύπανση πάνω από τα 5 µg/m³, το επίπεδο που συστήνει ο Παγκόσμιος Οργανισμός Υγείας. Η χαμηλή και η υψηλή τιμή δείχνουν μόνο πόσο αβέβαιος είναι αυτός ο αριθμός κινδύνου."
+      ],
+      "changeNote": [
+        "In its 2026 assessment the European Environment Agency changed the method: the risk number for PM2.5 became 1.10 and the ages counted became 25 and over. The Agency says the new values should not be compared directly with the earlier ones, so the two series must not be mixed in one chart. The figures in this file come from the earlier method.",
+        "Στην αξιολόγηση του 2026 ο Ευρωπαϊκός Οργανισμός Περιβάλλοντος άλλαξε τη μέθοδο: ο αριθμός κινδύνου για τα PM2.5 έγινε 1,10 και οι ηλικίες που μετρώνται έγιναν 25 ετών και άνω. Ο Οργανισμός λέει ότι οι νέες τιμές δεν πρέπει να συγκρίνονται απευθείας με τις παλιότερες, άρα οι δύο σειρές δεν πρέπει να μπαίνουν στο ίδιο γράφημα. Οι αριθμοί αυτού του αρχείου προέρχονται από την παλιότερη μέθοδο."
+      ],
+      "changeSrc": "eea-method-note-2026",
+      "src": "etc-he-2025-8",
+      "read": "twice"
+    },
+    "nuts": {
+      "single": true,
+      "codes": [
+        "CY0",
+        "CY00",
+        "CY000"
+      ],
+      "src": "eionet-nuts2024",
+      "read": "twice"
+    },
+    "deathsAll": [
+      {
+        "year": 2023,
+        "deaths": 6742,
+        "scope": [
+          "Government-controlled area",
+          "Περιοχή που ελέγχει η Κυβέρνηση"
+        ],
+        "src": "cystat-demography-2023",
+        "read": "twice"
+      },
+      {
+        "year": 2022,
+        "deaths": 7307,
+        "scope": [
+          "Government-controlled area",
+          "Περιοχή που ελέγχει η Κυβέρνηση"
+        ],
+        "src": "cystat-demography-2023",
+        "read": "twice"
+      },
+      {
+        "year": 2022,
+        "deaths": 7404,
+        "scope": [
+          "Cause-of-death register: residents and non-residents who died in Cyprus",
+          "Μητρώο αιτιών θανάτου: κάτοικοι και μη κάτοικοι που πέθαναν στην Κύπρο"
+        ],
+        "src": "cystat-health-2022",
+        "read": "twice"
+      },
+      {
+        "year": 2020,
+        "deaths": 6579,
+        "scope": [
+          "Cause-of-death register",
+          "Μητρώο αιτιών θανάτου"
+        ],
+        "src": "hmu-causes-2020",
+        "read": "twice"
+      }
+    ],
+    "deathsByCause": [
+      {
+        "year": 2020,
+        "cause": "circulatory",
+        "deaths": 1871,
+        "src": "hmu-causes-2020",
+        "read": "twice"
+      },
+      {
+        "year": 2020,
+        "cause": "respiratory",
+        "deaths": 626,
+        "src": "hmu-causes-2020",
+        "read": "twice"
+      }
+    ],
+    "studies": [
+      {
+        "place": "Nicosia",
+        "period": "1995-2004",
+        "outcome": [
+          "Hospital admissions, all causes",
+          "Εισαγωγές σε νοσοκομείο, όλες οι αιτίες"
+        ],
+        "per": "10 µg/m³ PM10",
+        "pct": 0.85,
+        "lo": 0.55,
+        "hi": 1.15,
+        "citation": "Middleton N, Yiallouros P, Kleanthous S, Kolokotroni O, Schwartz J, Dockery DW, Demokritou P, Koutrakis P, 2008, Environmental Health 7:39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2517071",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "1995-2004",
+        "outcome": [
+          "Hospital admissions, heart and circulation",
+          "Εισαγωγές σε νοσοκομείο, καρδιά και κυκλοφορικό"
+        ],
+        "per": "10 µg/m³ PM10",
+        "pct": 1.18,
+        "lo": -0.01,
+        "hi": 2.37,
+        "citation": "Middleton N, Yiallouros P, Kleanthous S, Kolokotroni O, Schwartz J, Dockery DW, Demokritou P, Koutrakis P, 2008, Environmental Health 7:39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2517071",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "1995-2004",
+        "outcome": [
+          "Hospital admissions, breathing diseases",
+          "Εισαγωγές σε νοσοκομείο, αναπνευστικά νοσήματα"
+        ],
+        "per": "10 µg/m³ PM10",
+        "pct": 0.1,
+        "lo": -0.91,
+        "hi": 1.11,
+        "citation": "Middleton N, Yiallouros P, Kleanthous S, Kolokotroni O, Schwartz J, Dockery DW, Demokritou P, Koutrakis P, 2008, Environmental Health 7:39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2517071",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "1995-2004",
+        "outcome": [
+          "Hospital admissions, all causes, on dust storm days compared with other days",
+          "Εισαγωγές σε νοσοκομείο, όλες οι αιτίες, τις μέρες με καταιγίδα σκόνης σε σύγκριση με τις άλλες μέρες"
+        ],
+        "per": "dust storm day",
+        "pct": 4.8,
+        "lo": 0.7,
+        "hi": 9,
+        "citation": "Middleton N, Yiallouros P, Kleanthous S, Kolokotroni O, Schwartz J, Dockery DW, Demokritou P, Koutrakis P, 2008, Environmental Health 7:39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2517071",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "1995-2004",
+        "outcome": [
+          "Hospital admissions, heart and circulation, on dust storm days compared with other days",
+          "Εισαγωγές σε νοσοκομείο, καρδιά και κυκλοφορικό, τις μέρες με καταιγίδα σκόνης σε σύγκριση με τις άλλες μέρες"
+        ],
+        "per": "dust storm day",
+        "pct": 10.4,
+        "lo": -4.7,
+        "hi": 27.9,
+        "citation": "Middleton N, Yiallouros P, Kleanthous S, Kolokotroni O, Schwartz J, Dockery DW, Demokritou P, Koutrakis P, 2008, Environmental Health 7:39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2517071",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "1995-2004",
+        "outcome": [
+          "Hospital admissions, heart and circulation, one day after higher ozone",
+          "Εισαγωγές σε νοσοκομείο, καρδιά και κυκλοφορικό, μία μέρα μετά από αυξημένο όζον"
+        ],
+        "per": "10 ppb O3 (8-hour maximum)",
+        "pct": 2.91,
+        "lo": 0.12,
+        "hi": 5.77,
+        "citation": "Middleton N, Yiallouros P, Kleanthous S, Kolokotroni O, Schwartz J, Dockery DW, Demokritou P, Koutrakis P, 2008, Environmental Health 7:39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2517071",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "2004-2007",
+        "outcome": [
+          "Daily deaths from heart and circulation diseases, on dust days",
+          "Ημερήσιοι θάνατοι από νοσήματα της καρδιάς και του κυκλοφορικού, τις μέρες με σκόνη"
+        ],
+        "per": "10 µg/m³ PM10",
+        "pct": 2.43,
+        "lo": 0.53,
+        "hi": 4.37,
+        "citation": "Neophytou AM, Yiallouros P, Coull BA, Kleanthous S, Pavlou P, Pashiardis S, Dockery DW, Koutrakis P, Laden F, 2013, Journal of Exposure Science and Environmental Epidemiology 23:275-280",
+        "url": "https://www.nature.com/articles/jes201310",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "2004-2007",
+        "outcome": [
+          "Daily deaths from all causes except injuries, on dust days",
+          "Ημερήσιοι θάνατοι από όλες τις αιτίες εκτός από τραυματισμούς, τις μέρες με σκόνη"
+        ],
+        "per": "10 µg/m³ PM10",
+        "pct": 0.13,
+        "lo": -1.03,
+        "hi": 1.3,
+        "citation": "Neophytou AM, Yiallouros P, Coull BA, Kleanthous S, Pavlou P, Pashiardis S, Dockery DW, Koutrakis P, Laden F, 2013, Journal of Exposure Science and Environmental Epidemiology 23:275-280",
+        "url": "https://www.nature.com/articles/jes201310",
+        "read": "twice"
+      },
+      {
+        "place": "Nicosia",
+        "period": "2004-2007",
+        "outcome": [
+          "Daily deaths from breathing diseases, on dust days",
+          "Ημερήσιοι θάνατοι από αναπνευστικά νοσήματα, τις μέρες με σκόνη"
+        ],
+        "per": "10 µg/m³ PM10",
+        "pct": -0.79,
+        "lo": -4.69,
+        "hi": 3.28,
+        "citation": "Neophytou AM, Yiallouros P, Coull BA, Kleanthous S, Pavlou P, Pashiardis S, Dockery DW, Koutrakis P, Laden F, 2013, Journal of Exposure Science and Environmental Epidemiology 23:275-280",
+        "url": "https://www.nature.com/articles/jes201310",
+        "read": "twice"
+      },
+      {
+        "place": "Limassol",
+        "outcome": [
+          "Deaths from all causes, on the same day",
+          "Θάνατοι από όλες τις αιτίες, την ίδια μέρα"
+        ],
+        "per": "10 µg/m³ PM2.5",
+        "pct": 3.07,
+        "lo": -0.9,
+        "hi": 7.2,
+        "citation": "Psistaki K, Achilleos S, Middleton N, Paschalidou AK, 2023, Science of the Total Environment 865:161147",
+        "url": "https://ktisis.cut.ac.cy/handle/20.500.14279/29681",
+        "read": "twice"
+      }
+    ],
+    "districtDeaths": {
+      "available": false,
+      "why": [
+        "No public table gives deaths by district, and no official source publishes deaths linked to air pollution by district. For European statistics the whole of Cyprus is one region, so the European figures cannot be split further. The Ministry of Health register does record the district, but those numbers are given only on request.",
+        "Δεν υπάρχει δημόσιος πίνακας με τους θανάτους ανά επαρχία και καμία επίσημη πηγή δεν δημοσιεύει θανάτους που συνδέονται με τη ρύπανση του αέρα ανά επαρχία. Για τις ευρωπαϊκές στατιστικές όλη η Κύπρος είναι μία περιφέρεια, άρα οι ευρωπαϊκοί αριθμοί δεν χωρίζονται περισσότερο. Το μητρώο του Υπουργείου Υγείας καταγράφει την επαρχία, αλλά αυτά τα στοιχεία δίνονται μόνο ύστερα από αίτημα."
+      ]
+    },
+    "studiesNote": [
+      "These studies measure day-to-day changes, in percent. They do not give a number of deaths per city per year. When the low value is below zero, the study could not show a clear effect.",
+      "Οι μελέτες αυτές μετρούν αλλαγές από μέρα σε μέρα, σε ποσοστό. Δεν δίνουν αριθμό θανάτων ανά πόλη και έτος. Όταν η χαμηλή τιμή είναι κάτω από το μηδέν, η μελέτη δεν μπόρεσε να δείξει καθαρή επίδραση."
+    ]
+  },
+  "people": {
+    "census": {
+      "date": "2021-10-01",
+      "districts": [
+        {
+          "id": "nicosia",
+          "name": [
+            "Nicosia",
+            "Λευκωσία"
+          ],
+          "residents": 350035
+        },
+        {
+          "id": "limassol",
+          "name": [
+            "Limassol",
+            "Λεμεσός"
+          ],
+          "residents": 262157
+        },
+        {
+          "id": "larnaca",
+          "name": [
+            "Larnaca",
+            "Λάρνακα"
+          ],
+          "residents": 155765
+        },
+        {
+          "id": "paphos",
+          "name": [
+            "Paphos",
+            "Πάφος"
+          ],
+          "residents": 101106
+        },
+        {
+          "id": "famagusta",
+          "name": [
+            "Famagusta",
+            "Αμμόχωστος"
+          ],
+          "residents": 54318
+        }
+      ],
+      "total": 923381,
+      "scope": [
+        "Government-controlled area",
+        "Περιοχή που ελέγχει η Κυβέρνηση"
+      ],
+      "src": "cystat-census-2021",
+      "read": "twice"
+    }
+  },
+  "energy": {
+    "stations": [
+      {
+        "id": "vasilikos",
+        "name": [
+          "Vasilikos",
+          "Βασιλικός"
+        ],
+        "units": [
+          "3 steam units of 130 MW each, burning fuel oil; 1 gas turbine of 38 MW, burning diesel; 2 combined cycle units of 220 MW each, burning diesel, which can be converted to natural gas.",
+          "3 ατμοηλεκτρικές μονάδες των 130 MW η καθεμία, με καύσιμο μαζούτ· 1 αεριοστρόβιλος των 38 MW, με καύσιμο ντίζελ· 2 μονάδες συνδυασμένου κύκλου των 220 MW η καθεμία, με καύσιμο ντίζελ, που μπορούν να μετατραπούν για φυσικό αέριο."
+        ],
+        "lat": 34.727127,
+        "lng": 33.289861,
+        "coordsSecondary": true,
+        "coordsSrc": "Global Energy Monitor wiki (gem.wiki), as given in the research notes",
+        "coordsRead": "once",
+        "co2": [
+          {
+            "year": 2022,
+            "t": 1946384,
+            "read": "twice"
+          },
+          {
+            "year": 2023,
+            "t": 1870619,
+            "read": "twice"
+          },
+          {
+            "year": 2024,
+            "t": 1990750,
+            "read": "twice"
+          }
+        ],
+        "co2Src": "eac-sustainability-2024",
+        "generation": [
+          {
+            "year": 2016,
+            "mwh": 2873548,
+            "read": "twice"
+          }
+        ],
+        "generationSrc": "eac-generation-2016",
+        "src": "eac-stations",
+        "read": "twice"
+      },
+      {
+        "id": "dhekelia",
+        "name": [
+          "Dhekelia",
+          "Δεκέλεια"
+        ],
+        "mw": 460,
+        "units": [
+          "6 steam units of 60 MW each and 2 internal combustion engine units of 50 MW each. As of July 2026 all units burn heavy fuel oil with 0.5% sulphur.",
+          "6 ατμοηλεκτρικές μονάδες των 60 MW η καθεμία και 2 μονάδες μηχανών εσωτερικής καύσης των 50 MW η καθεμία. Από τον Ιούλιο του 2026 όλες οι μονάδες καίνε μαζούτ με 0,5% θείο."
+        ],
+        "lat": 34.9804,
+        "lng": 33.7457,
+        "coordsSecondary": true,
+        "coordsSrc": "Global Energy Monitor wiki (gem.wiki), as given in the research notes",
+        "coordsRead": "once",
+        "co2": [
+          {
+            "year": 2022,
+            "t": 1125505,
+            "read": "twice"
+          },
+          {
+            "year": 2023,
+            "t": 1132757,
+            "read": "twice"
+          },
+          {
+            "year": 2024,
+            "t": 1150047.6,
+            "read": "twice"
+          }
+        ],
+        "co2Src": "eac-sustainability-2024",
+        "generation": [
+          {
+            "year": 2016,
+            "mwh": 1557984,
+            "read": "twice"
+          }
+        ],
+        "generationSrc": "eac-generation-2016",
+        "src": "eac-stations",
+        "read": "twice"
+      },
+      {
+        "id": "moni",
+        "name": [
+          "Moni",
+          "Μονή"
+        ],
+        "mw": 150,
+        "units": [
+          "4 open-cycle gas turbines of 37.5 MW each, burning diesel with 0.1% sulphur.",
+          "4 αεριοστρόβιλοι ανοικτού κύκλου των 37,5 MW ο καθένας, με καύσιμο ντίζελ με 0,1% θείο."
+        ],
+        "lat": 34.7105,
+        "lng": 33.1825,
+        "coordsSecondary": true,
+        "coordsSrc": "Global Energy Monitor wiki (gem.wiki), as given in the research notes",
+        "coordsRead": "once",
+        "co2": [
+          {
+            "year": 2022,
+            "t": 27053,
+            "read": "twice"
+          },
+          {
+            "year": 2023,
+            "t": 46544,
+            "read": "twice"
+          },
+          {
+            "year": 2024,
+            "t": 74653,
+            "read": "twice"
+          }
+        ],
+        "co2Src": "eac-sustainability-2024",
+        "generation": [
+          {
+            "year": 2016,
+            "mwh": 23658,
+            "read": "twice"
+          }
+        ],
+        "generationSrc": "eac-generation-2016",
+        "src": "eac-stations",
+        "read": "twice"
+      }
+    ],
+    "totalMw": 1478,
+    "totalMwSrc": "eac-stations",
+    "totalMwRead": "twice",
+    "co2PerMwh": [
+      {
+        "year": 2021,
+        "t": 0.71,
+        "scope": [
+          "EAC own plants",
+          "Μονάδες της ΑΗΚ"
+        ],
+        "src": "eac-sustainability-2023",
+        "read": "twice"
+      },
+      {
+        "year": 2022,
+        "t": 0.707,
+        "scope": [
+          "EAC own plants",
+          "Μονάδες της ΑΗΚ"
+        ],
+        "src": "eac-sustainability-2024",
+        "read": "twice"
+      },
+      {
+        "year": 2023,
+        "t": 0.726,
+        "scope": [
+          "EAC own plants",
+          "Μονάδες της ΑΗΚ"
+        ],
+        "src": "eac-sustainability-2024",
+        "read": "twice"
+      },
+      {
+        "year": 2024,
+        "t": 0.738,
+        "scope": [
+          "EAC own plants",
+          "Μονάδες της ΑΗΚ"
+        ],
+        "src": "eac-sustainability-2024",
+        "read": "twice"
+      }
+    ],
+    "renewableCapacity": {
+      "date": "2026-09-23",
+      "pvMw": 1037.95,
+      "windMw": 167.1,
+      "biomassMw": 12.4,
+      "src": "tsoc-capacity",
+      "read": "once"
+    },
+    "intensity": [
+      {
+        "year": 1990,
+        "gPerKwh": 852,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2000,
+        "gPerKwh": 848,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2005,
+        "gPerKwh": 800,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2010,
+        "gPerKwh": 735,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2011,
+        "gPerKwh": 759,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2012,
+        "gPerKwh": 757,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2013,
+        "gPerKwh": 666,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2014,
+        "gPerKwh": 682,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2015,
+        "gPerKwh": 670,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2016,
+        "gPerKwh": 679,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2017,
+        "gPerKwh": 661,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "gPerKwh": 664,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2019,
+        "gPerKwh": 642,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2020,
+        "gPerKwh": 623,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2021,
+        "gPerKwh": 605,
+        "src": "eea-intensity",
+        "read": "twice"
+      },
+      {
+        "year": 2022,
+        "gPerKwh": 591,
+        "src": "eea-intensity",
+        "read": "twice"
+      }
+    ],
+    "generationTotal": [
+      {
+        "year": 2021,
+        "gwh": 5095.91,
+        "mwh": 5095910,
+        "src": "cera-2021",
+        "read": "twice"
+      },
+      {
+        "year": 2022,
+        "gwh": 5268,
+        "src": "irena-profile",
+        "read": "twice"
+      },
+      {
+        "year": 2023,
+        "gwh": 5080.71,
+        "mwh": 5080710,
+        "src": "cera-2023",
+        "read": "twice"
+      }
+    ],
+    "context": [
+      {
+        "text": [
+          "On 1 December 2026 no natural gas had reached Cyprus. The first contractor left the Vasiliko gas terminal project in July 2024. The head of the gas company DEFA said building should be finished by the end of 2028 and the terminal could work about a year later.",
+          "Την 1η Δεκεμβρίου 2026 δεν είχε φτάσει ακόμη φυσικό αέριο στην Κύπρο. Ο πρώτος εργολάβος έφυγε από το έργο του τερματικού φυσικού αερίου στο Βασιλικό τον Ιούλιο του 2024. Ο επικεφαλής της ΔΕΦΑ είπε ότι η κατασκευή αναμένεται να τελειώσει ως το τέλος του 2028 και ότι το τερματικό μπορεί να λειτουργήσει περίπου έναν χρόνο αργότερα."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2026/12/01/cyprus-facing-electricity-shortfall",
+        "date": "2026-12-01",
+        "read": "twice"
+      },
+      {
+        "text": [
+          "The Energy Minister told Members of Parliament that the Vasiliko gas terminal is expected to be working by 2030.",
+          "Ο Υπουργός Ενέργειας είπε στους βουλευτές ότι το τερματικό φυσικού αερίου στο Βασιλικό αναμένεται να λειτουργεί ως το 2030."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2026/10/19/government-tells-mps-vasiliko-expected-to-be-operational-by-2030",
+        "date": "2026-10-19",
+        "read": "twice"
+      },
+      {
+        "text": [
+          "The permission to keep running units that do not meet the EU emission limits ends on 31 December 2029. On that date the EAC must switch off six steam units at Dhekelia and three at Vasilikos, 750 MW in total.",
+          "Η άδεια να συνεχίσουν να λειτουργούν μονάδες που δεν τηρούν τα ευρωπαϊκά όρια εκπομπών λήγει στις 31 Δεκεμβρίου 2029. Εκείνη τη μέρα η ΑΗΚ πρέπει να σβήσει έξι ατμοηλεκτρικές μονάδες στη Δεκέλεια και τρεις στο Βασιλικό, συνολικά 750 MW."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2026/12/01/cyprus-facing-electricity-shortfall",
+        "date": "2026-12-01",
+        "read": "twice"
+      },
+      {
+        "text": [
+          "In 2024 the EAC paid 211 million euro for greenhouse gas emission allowances, 45 million euro less than in 2023.",
+          "Το 2024 η ΑΗΚ πλήρωσε 211 εκατομμύρια ευρώ για δικαιώματα εκπομπών αερίων του θερμοκηπίου, 45 εκατομμύρια ευρώ λιγότερα από το 2023."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2025/11/17/eac-posts-e37m-profit-as-emissions-costs-drop-in-2024",
+        "date": "2025-11-17",
+        "read": "twice"
+      },
+      {
+        "text": [
+          "In 2024 Vasilikos produced 69% of the EAC electricity, Dhekelia 29% and Moni 1%.",
+          "Το 2024 ο Βασιλικός παρήγαγε το 69% του ρεύματος της ΑΗΚ, η Δεκέλεια το 29% και η Μονή το 1%."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2025/11/17/eac-posts-e37m-profit-as-emissions-costs-drop-in-2024",
+        "date": "2025-11-17",
+        "read": "twice"
+      },
+      {
+        "text": [
+          "In 2024 renewable sources covered 24.1% of the electricity used in Cyprus, according to Eurostat.",
+          "Το 2024 οι ανανεώσιμες πηγές κάλυψαν το 24,1% του ρεύματος που καταναλώθηκε στην Κύπρο, σύμφωνα με τη Eurostat."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2026/01/16/cyprus-among-lowest-performers-in-eu-for-renewable-electricity-use",
+        "date": "2026-01-16",
+        "read": "twice"
+      },
+      {
+        "text": [
+          "In 2025 the renewable share of electricity in Cyprus was 27.5%, according to Eurostat.",
+          "Το 2025 το μερίδιο των ανανεώσιμων πηγών στο ρεύμα της Κύπρου ήταν 27,5%, σύμφωνα με τη Eurostat."
+        ],
+        "secondary": true,
+        "url": "https://cyprus-mail.com/2026/07/23/cyprus-among-eus-lowest-for-renewable-electricity",
+        "date": "2026-07-23",
+        "read": "twice"
+      }
+    ]
+  },
+  "air": {
+    "stations": [
+      {
+        "code": "NICTRA",
+        "name": [
+          "Nicosia Traffic",
+          "Κυκλοφοριακός Σταθμός Λευκωσίας"
+        ],
+        "type": "traffic",
+        "district": "nicosia",
+        "lat": 35.15194,
+        "lng": 33.34778,
+        "dms": "35°09'07\" N, 33°20'52\" E",
+        "elevM": 176,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "btex",
+          "pm10",
+          "pm25",
+          "pm1"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "NICRES",
+        "name": [
+          "Nicosia Residential",
+          "Οικιστικός Σταθμός Λευκωσίας"
+        ],
+        "type": "residential",
+        "district": "nicosia",
+        "lat": 35.12694,
+        "lng": 33.33167,
+        "dms": "35°07'37\" N, 33°19'54\" E",
+        "elevM": 208,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "btex",
+          "pm10",
+          "pm25"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "LIMTRA",
+        "name": [
+          "Limassol Traffic",
+          "Κυκλοφοριακός Σταθμός Λεμεσού"
+        ],
+        "type": "traffic",
+        "district": "limassol",
+        "lat": 34.68611,
+        "lng": 33.03556,
+        "dms": "34°41'10\" N, 33°02'08\" E",
+        "elevM": 19,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "pm10",
+          "btex"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "LIMRES",
+        "name": [
+          "Limassol Residential",
+          "Οικιστικός Σταθμός Λεμεσού"
+        ],
+        "type": "residential",
+        "district": "limassol",
+        "lat": 34.68167,
+        "lng": 33.01778,
+        "dms": "34°40'54\" N, 33°01'04\" E",
+        "elevM": 22,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "pm10",
+          "pm25"
+        ],
+        "active2018": false,
+        "closed": "2017-06-27"
+      },
+      {
+        "code": "LARTRA",
+        "name": [
+          "Larnaca Traffic",
+          "Κυκλοφοριακός Σταθμός Λάρνακας"
+        ],
+        "type": "traffic",
+        "district": "larnaca",
+        "lat": 34.91667,
+        "lng": 33.6275,
+        "dms": "34°54'60\" N, 33°37'39\" E",
+        "elevM": 15,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "pm10",
+          "btex"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "LARRES",
+        "name": [
+          "Larnaca Residential",
+          "Οικιστικός Σταθμός Λάρνακας"
+        ],
+        "type": "residential",
+        "district": "larnaca",
+        "lat": 34.91361,
+        "lng": 33.61583,
+        "dms": "34°54'49\" N, 33°36'57\" E",
+        "elevM": 17,
+        "pollutants": [
+          "no2",
+          "o3",
+          "so2",
+          "pm25"
+        ],
+        "active2018": false,
+        "closed": "2016-11-17"
+      },
+      {
+        "code": "PAFTRA",
+        "name": [
+          "Paphos Traffic",
+          "Κυκλοφοριακός Σταθμός Πάφου"
+        ],
+        "type": "traffic",
+        "district": "paphos",
+        "lat": 34.77278,
+        "lng": 32.41806,
+        "dms": "34°46'22\" N, 32°25'05\" E",
+        "elevM": 40,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "pm10",
+          "btex"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "PARTRA",
+        "name": [
+          "Paralimni Traffic",
+          "Κυκλοφοριακός Σταθμός Παραλιμνίου"
+        ],
+        "type": "traffic",
+        "lat": 35.04583,
+        "lng": 33.97778,
+        "dms": "35°02'45\" N, 33°58'40\" E",
+        "elevM": 72,
+        "pollutants": [
+          "no2",
+          "o3",
+          "so2",
+          "pm10",
+          "pm25"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "ZYGIND",
+        "name": [
+          "Zygi Industrial",
+          "Βιομηχανικός Σταθμός Ζυγίου"
+        ],
+        "type": "industrial",
+        "lat": 34.72944,
+        "lng": 33.3375,
+        "dms": "34°43'46\" N, 33°20'15\" E",
+        "elevM": 9,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "pm10",
+          "btex"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "MARIND",
+        "name": [
+          "Mari Industrial",
+          "Βιομηχανικός Σταθμός Μαρί"
+        ],
+        "type": "industrial",
+        "lat": 34.73722,
+        "lng": 33.29,
+        "dms": "34°44'14\" N, 33°17'24\" E",
+        "elevM": 88,
+        "pollutants": [
+          "no2",
+          "o3",
+          "so2",
+          "pm10",
+          "btex"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "AYMBGR",
+        "name": [
+          "Ayia Marina Xyliatou",
+          "Αγία Μαρίνα Ξυλιάτου"
+        ],
+        "type": "background",
+        "lat": 35.03806,
+        "lng": 33.05778,
+        "dms": "35°02'17\" N, 33°03'28\" E",
+        "elevM": 532,
+        "pollutants": [
+          "no2",
+          "o3",
+          "co",
+          "so2",
+          "pm10",
+          "pm25",
+          "pm1",
+          "voc"
+        ],
+        "active2018": true
+      },
+      {
+        "code": "CGRBGR",
+        "name": [
+          "Cavo Greco",
+          "Κάβο Γκρέκο"
+        ],
+        "type": "background",
+        "lat": 34.96167,
+        "lng": 34.08167,
+        "dms": "34°57'42\" N, 34°04'54\" E",
+        "elevM": 23,
+        "pollutants": [
+          "nox",
+          "o3",
+          "pm10"
+        ],
+        "active2018": false,
+        "closed": "2017-03-07"
+      },
+      {
+        "code": "INIBGR",
+        "name": [
+          "Inia",
+          "Ίνια"
+        ],
+        "type": "background",
+        "district": "paphos",
+        "lat": 34.96222,
+        "lng": 32.37694,
+        "dms": "34°57'44\" N, 32°22'37\" E",
+        "elevM": 672,
+        "pollutants": [
+          "nox",
+          "o3",
+          "pm10",
+          "pm1"
+        ],
+        "active2018": false,
+        "closed": "2016-12-31"
+      },
+      {
+        "code": "STAVBGR",
+        "name": [
+          "Stavrovouni",
+          "Σταυροβούνι"
+        ],
+        "type": "background",
+        "lat": 34.8875,
+        "lng": 33.4375,
+        "dms": "34°53'15\" N, 33°26'15\" E",
+        "elevM": 650,
+        "pollutants": [
+          "nox",
+          "o3",
+          "pm10"
+        ],
+        "active2018": false,
+        "closed": "2016-02-01"
+      },
+      {
+        "code": "TROBGR",
+        "name": [
+          "Troodos",
+          "Τρόοδος"
+        ],
+        "type": "background",
+        "lat": 34.94333,
+        "lng": 32.86389,
+        "dms": "34°56'36\" N, 32°51'50\" E",
+        "elevM": 1819,
+        "pollutants": [
+          "nox",
+          "o3",
+          "pm10",
+          "pm1"
+        ],
+        "active2018": false,
+        "closed": "2016-12-31"
+      }
+    ],
+    "stationsAsOf": 2018,
+    "stationsSrc": "dli-report-2018",
+    "stationsRead": "twice",
+    "stationsNote": [
+      "Coordinates are printed in the report as degrees, minutes and seconds (kept in the field dms); lat and lng are the same values converted to decimal degrees with five decimals. The Larnaca Traffic latitude is printed with 60 seconds. Whether stations were added or moved after 2018 was not checked.",
+      "Οι συντεταγμένες είναι τυπωμένες στην έκθεση σε μοίρες, λεπτά και δευτερόλεπτα (πεδίο dms)· τα lat και lng είναι οι ίδιες τιμές σε δεκαδικές μοίρες με πέντε δεκαδικά. Το γεωγραφικό πλάτος του Κυκλοφοριακού Σταθμού Λάρνακας είναι τυπωμένο με 60 δευτερόλεπτα. Δεν ελέγχθηκε αν μετά το 2018 προστέθηκαν ή μετακινήθηκαν σταθμοί."
+    ],
+    "annual": [
+      {
+        "year": 2018,
+        "station": "Nicosia Traffic",
+        "pollutant": "no2",
+        "mean": 29.7,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Limassol Traffic",
+        "pollutant": "no2",
+        "mean": 33.6,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Larnaca Traffic",
+        "pollutant": "no2",
+        "mean": 25.3,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Paralimni Traffic",
+        "pollutant": "no2",
+        "mean": 18.3,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Paphos Traffic",
+        "pollutant": "no2",
+        "mean": 12.8,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Nicosia Residential",
+        "pollutant": "no2",
+        "mean": 20.2,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Zygi Industrial",
+        "pollutant": "no2",
+        "mean": 8.5,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Mari Industrial",
+        "pollutant": "no2",
+        "mean": 10.9,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Ayia Marina Xyliatou",
+        "pollutant": "no2",
+        "mean": 2,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Nicosia Traffic",
+        "pollutant": "o3",
+        "mean": 57,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Limassol Traffic",
+        "pollutant": "o3",
+        "mean": 49.1,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Larnaca Traffic",
+        "pollutant": "o3",
+        "mean": 61,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Paralimni Traffic",
+        "pollutant": "o3",
+        "mean": 69.3,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Paphos Traffic",
+        "pollutant": "o3",
+        "mean": 78.8,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Nicosia Residential",
+        "pollutant": "o3",
+        "mean": 71.4,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Zygi Industrial",
+        "pollutant": "o3",
+        "mean": 69.2,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Mari Industrial",
+        "pollutant": "o3",
+        "mean": 73.9,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      },
+      {
+        "year": 2018,
+        "station": "Ayia Marina Xyliatou",
+        "pollutant": "o3",
+        "mean": 97.8,
+        "unit": "µg/m³",
+        "src": "dli-report-2018",
+        "read": "twice"
+      }
+    ],
+    "limits": {
+      "who2021": {
+        "pm25Annual": 5,
+        "pm10Annual": 15,
+        "no2Annual": 10,
+        "o3PeakSeason": 60,
+        "pm25Daily": 15,
+        "pm10Daily": 45,
+        "no2Daily": 25,
+        "src": "who-aqg-2021",
+        "read": "twice"
+      },
+      "euNow": {
+        "pm25Annual": 25,
+        "pm10Annual": 40,
+        "no2Annual": 40,
+        "pm10Daily": 50,
+        "src": "eu-2024-2881",
+        "read": "twice"
+      },
+      "eu2030": {
+        "pm25Annual": 10,
+        "pm10Annual": 20,
+        "no2Annual": 20,
+        "pm25Daily": 25,
+        "pm10Daily": 45,
+        "no2Daily": 50,
+        "src": "eu-2024-2881",
+        "read": "twice"
+      },
+      "directive": "(EU) 2024/2881"
+    },
+    "dust": {
+      "rule": [
+        "The Department of Labour Inspection issues a dust announcement when two of three conditions are true: PM10 is high (100 to 200 µg/m³) at one station or more; PM10 is moderate (50 to 100 µg/m³) at three stations or more; PM10 is moderate at the background station of Ayia Marina Xyliatou. European rules allow days that go over the limit because of natural sources (desert dust, sea salt) to be left out of the count; this needs chemical analysis of the particles.",
+        "Το Τμήμα Επιθεώρησης Εργασίας εκδίδει ανακοίνωση σκόνης όταν ισχύουν δύο από τρία κριτήρια: τα PM10 είναι υψηλά (100 έως 200 µg/m³) σε έναν τουλάχιστον σταθμό· τα PM10 είναι μέτρια (50 έως 100 µg/m³) σε τρεις τουλάχιστον σταθμούς· τα PM10 είναι μέτρια στον σταθμό υποβάθρου της Αγίας Μαρίνας Ξυλιάτου. Οι ευρωπαϊκοί κανόνες επιτρέπουν να μη μετρώνται οι μέρες που ξεπερνούν το όριο εξαιτίας φυσικών πηγών (σκόνη από την έρημο, θαλάσσιο αλάτι)· γι’ αυτό χρειάζεται χημική ανάλυση των σωματιδίων."
+      ],
+      "exceedances2018": [
+        {
+          "station": "Nicosia Traffic",
+          "before": 90,
+          "after": 21
+        },
+        {
+          "station": "Ayia Marina Xyliatou",
+          "before": 25,
+          "after": 0
+        }
+      ],
+      "ruleSrc": "dli-dust-leaflet",
+      "src": "dli-report-2018",
+      "read": "twice"
+    },
+    "emissions": {
+      "unit": "Gg",
+      "totals": [
+        {
+          "pollutant": "nox",
+          "points": [
+            [
+              1990,
+              17.83
+            ],
+            [
+              2005,
+              22.13
+            ],
+            [
+              2010,
+              19.58
+            ],
+            [
+              2015,
+              15.95
+            ],
+            [
+              2016,
+              15.51
+            ],
+            [
+              2017,
+              15.87
+            ],
+            [
+              2018,
+              15.79
+            ],
+            [
+              2019,
+              15.81
+            ],
+            [
+              2020,
+              14.6
+            ],
+            [
+              2021,
+              14.9
+            ],
+            [
+              2022,
+              13.33
+            ],
+            [
+              2023,
+              13.3
+            ],
+            [
+              2024,
+              14.35
+            ]
+          ]
+        },
+        {
+          "pollutant": "co",
+          "points": [
+            [
+              1990,
+              44.66
+            ],
+            [
+              2005,
+              23.73
+            ],
+            [
+              2010,
+              15.24
+            ],
+            [
+              2015,
+              12.43
+            ],
+            [
+              2016,
+              12.44
+            ],
+            [
+              2017,
+              12.15
+            ],
+            [
+              2018,
+              12.44
+            ],
+            [
+              2019,
+              12.04
+            ],
+            [
+              2020,
+              11.01
+            ],
+            [
+              2021,
+              11.56
+            ],
+            [
+              2022,
+              11.44
+            ],
+            [
+              2023,
+              11.92
+            ],
+            [
+              2024,
+              10.68
+            ]
+          ]
+        },
+        {
+          "pollutant": "nmvoc",
+          "points": [
+            [
+              1990,
+              15.97
+            ],
+            [
+              2005,
+              15.02
+            ],
+            [
+              2010,
+              13.17
+            ],
+            [
+              2015,
+              10.98
+            ],
+            [
+              2016,
+              8.71
+            ],
+            [
+              2017,
+              9.75
+            ],
+            [
+              2018,
+              9.73
+            ],
+            [
+              2019,
+              9.56
+            ],
+            [
+              2020,
+              10.36
+            ],
+            [
+              2021,
+              10.24
+            ],
+            [
+              2022,
+              9.26
+            ],
+            [
+              2023,
+              9.68
+            ],
+            [
+              2024,
+              9.64
+            ]
+          ]
+        },
+        {
+          "pollutant": "sox",
+          "points": [
+            [
+              1990,
+              30.82
+            ],
+            [
+              2005,
+              38.15
+            ],
+            [
+              2010,
+              22.59
+            ],
+            [
+              2015,
+              13.5
+            ],
+            [
+              2016,
+              16.77
+            ],
+            [
+              2017,
+              17.1
+            ],
+            [
+              2018,
+              17.68
+            ],
+            [
+              2019,
+              16.57
+            ],
+            [
+              2020,
+              12.45
+            ],
+            [
+              2021,
+              10.76
+            ],
+            [
+              2022,
+              11.98
+            ],
+            [
+              2023,
+              10.59
+            ],
+            [
+              2024,
+              11.19
+            ]
+          ]
+        }
+      ],
+      "sectors": [
+        {
+          "pollutant": "nox",
+          "code": "1A1a",
+          "sector": [
+            "Power generation",
+            "Ηλεκτροπαραγωγή"
+          ],
+          "points": [
+            [
+              2005,
+              6.5557
+            ],
+            [
+              2015,
+              4.8595
+            ],
+            [
+              2023,
+              2.8893
+            ],
+            [
+              2024,
+              3.6514
+            ]
+          ]
+        },
+        {
+          "pollutant": "nox",
+          "code": "1A3bi",
+          "sector": [
+            "Cars",
+            "Επιβατικά αυτοκίνητα"
+          ],
+          "points": [
+            [
+              2005,
+              1.5497
+            ],
+            [
+              2015,
+              1.1227
+            ],
+            [
+              2023,
+              1.9803
+            ],
+            [
+              2024,
+              1.3169
+            ]
+          ]
+        },
+        {
+          "pollutant": "nox",
+          "code": "1A3bii",
+          "sector": [
+            "Light trucks and vans",
+            "Ελαφρά φορτηγά"
+          ],
+          "points": [
+            [
+              2005,
+              3.6528
+            ],
+            [
+              2015,
+              1.8986
+            ],
+            [
+              2023,
+              1.7862
+            ],
+            [
+              2024,
+              2.311
+            ]
+          ]
+        },
+        {
+          "pollutant": "nox",
+          "code": "1A3biii",
+          "sector": [
+            "Heavy trucks and buses",
+            "Βαριά φορτηγά και λεωφορεία"
+          ],
+          "points": [
+            [
+              2005,
+              3.729
+            ],
+            [
+              2015,
+              2.316
+            ],
+            [
+              2023,
+              1.5912
+            ],
+            [
+              2024,
+              2.0389
+            ]
+          ]
+        },
+        {
+          "pollutant": "sox",
+          "code": "1A1a",
+          "sector": [
+            "Power generation",
+            "Ηλεκτροπαραγωγή"
+          ],
+          "points": [
+            [
+              2005,
+              34.073
+            ],
+            [
+              2015,
+              11.3598
+            ],
+            [
+              2023,
+              8.4608
+            ],
+            [
+              2024,
+              9.0738
+            ]
+          ]
+        },
+        {
+          "pollutant": "sox",
+          "code": "1A3bi",
+          "sector": [
+            "Cars",
+            "Επιβατικά αυτοκίνητα"
+          ],
+          "points": [
+            [
+              2005,
+              0.0325
+            ],
+            [
+              2015,
+              0.0076
+            ],
+            [
+              2023,
+              0.0088
+            ],
+            [
+              2024,
+              0.0081
+            ]
+          ]
+        },
+        {
+          "pollutant": "sox",
+          "code": "1A3bii",
+          "sector": [
+            "Light trucks and vans",
+            "Ελαφρά φορτηγά"
+          ],
+          "points": [
+            [
+              2005,
+              0.0212
+            ],
+            [
+              2015,
+              0.0024
+            ],
+            [
+              2023,
+              0.0023
+            ],
+            [
+              2024,
+              0.0028
+            ]
+          ]
+        },
+        {
+          "pollutant": "sox",
+          "code": "1A3biii",
+          "sector": [
+            "Heavy trucks and buses",
+            "Βαριά φορτηγά και λεωφορεία"
+          ],
+          "points": [
+            [
+              2005,
+              0.011
+            ],
+            [
+              2015,
+              0.0017
+            ],
+            [
+              2023,
+              0.0014
+            ],
+            [
+              2024,
+              0.0019
+            ]
+          ]
+        },
+        {
+          "pollutant": "nmvoc",
+          "code": "1A1a",
+          "sector": [
+            "Power generation",
+            "Ηλεκτροπαραγωγή"
+          ],
+          "points": [
+            [
+              2005,
+              0.1062
+            ],
+            [
+              2015,
+              0.0828
+            ],
+            [
+              2023,
+              0.067
+            ],
+            [
+              2024,
+              0.0688
+            ]
+          ]
+        },
+        {
+          "pollutant": "nmvoc",
+          "code": "1A3bi",
+          "sector": [
+            "Cars",
+            "Επιβατικά αυτοκίνητα"
+          ],
+          "points": [
+            [
+              2005,
+              1.9597
+            ],
+            [
+              2015,
+              1.229
+            ],
+            [
+              2023,
+              1.1024
+            ],
+            [
+              2024,
+              1.0851
+            ]
+          ]
+        },
+        {
+          "pollutant": "co",
+          "code": "1A3bi",
+          "sector": [
+            "Cars",
+            "Επιβατικά αυτοκίνητα"
+          ],
+          "points": [
+            [
+              2005,
+              11.729
+            ],
+            [
+              2015,
+              5.6163
+            ],
+            [
+              2023,
+              4.4151
+            ],
+            [
+              2024,
+              3.9407
+            ]
+          ]
+        }
+      ],
+      "sectorsNote": [
+        "Only some source categories and years were copied from the annex tables, so the sectors do not add up to the national total.",
+        "Από τους πίνακες του παραρτήματος αντιγράφηκαν μόνο ορισμένες κατηγορίες πηγών και ορισμένα έτη, γι’ αυτό οι τομείς δεν αθροίζουν στο εθνικό σύνολο."
+      ],
+      "src": "cy-nir-2026",
+      "read": "twice"
+    }
+  },
+  "satellite": {
+    "studies": [
+      {
+        "finding": [
+          "Using the TROPOMI satellite instrument for 2021 and 2022, the researchers found that power plants were the only sources of nitrogen oxides they could clearly see over Cyprus. The cities did not show up as strong sources with this method, and the signal over the island is weak, so the results are uncertain.",
+          "Με το δορυφορικό όργανο TROPOMI για το 2021 και το 2022, οι ερευνητές βρήκαν ότι οι ηλεκτροπαραγωγοί σταθμοί ήταν οι μόνες πηγές οξειδίων του αζώτου που φαίνονταν καθαρά πάνω από την Κύπρο. Οι πόλεις δεν φάνηκαν ως ισχυρές πηγές με αυτή τη μέθοδο και το σήμα πάνω από το νησί είναι αδύναμο, γι’ αυτό τα αποτελέσματα έχουν αβεβαιότητα."
+        ],
+        "citation": "Rey-Pommier A, Chevallier F, Ciais P, Christoudias T, Kushta J, Georgiou G, Violaris A, Dubart F, Sciare J, 2025, Environmental Science and Pollution Research 32(4):1932-1951",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775050/",
+        "read": "twice"
+      },
+      {
+        "finding": [
+          "The TROPOMI map for 2019 shows nitrogen dioxide rising from the west of Cyprus to the east, and all the major cities are visible from space. Cities and power plants together give only about 10% of the nitrogen dioxide in the air column over Cyprus; the rest comes from other local sources and from pollution carried from the wider region.",
+          "Ο χάρτης του TROPOMI για το 2019 δείχνει ότι το διοξείδιο του αζώτου αυξάνεται από τα δυτικά της Κύπρου προς τα ανατολικά και ότι όλες οι μεγάλες πόλεις φαίνονται από το διάστημα. Οι πόλεις και οι ηλεκτροπαραγωγοί σταθμοί μαζί δίνουν μόνο περίπου το 10% του διοξειδίου του αζώτου στη στήλη του αέρα πάνω από την Κύπρο· το υπόλοιπο προέρχεται από άλλες τοπικές πηγές και από ρύπανση που μεταφέρεται από την ευρύτερη περιοχή."
+        ],
+        "citation": "Vrekoussis M, Pikridas M, Rousogenous C, Christodoulou A, Desservettaz M, Sciare J, Richter A, Bougoudis I, Savvides C, Papadopoulos C, 2022, Science of the Total Environment 845:157315",
+        "url": "https://www.iup.uni-bremen.de/lamos/download/pub/Vrekoussis2022SciTotEnv.pdf",
+        "read": "twice"
+      },
+      {
+        "finding": [
+          "Researchers counted 546 desert dust storm days in Cyprus from 2000 to 2017, usually 20 to 34 a year, with more in 2008 (44) and 2010 (56). They found no clear trend over the whole period. They used ground measurements together with MODIS Terra satellite data.",
+          "Οι ερευνητές μέτρησαν 546 μέρες με καταιγίδα σκόνης από την έρημο στην Κύπρο από το 2000 έως το 2017, συνήθως 20 έως 34 τον χρόνο, με περισσότερες το 2008 (44) και το 2010 (56). Δεν βρήκαν καθαρή τάση σε όλη την περίοδο. Χρησιμοποίησαν μετρήσεις εδάφους μαζί με δεδομένα του δορυφόρου MODIS Terra."
+        ],
+        "citation": "Achilleos S, Mouzourides P, Kalivitis N, Katra I, Kloog I, Kouis P, Middleton N, Mihalopoulos N, Neophytou M, Panayiotou A, Papatheodorou S, Savvides C, Tymvios F, Vasiliadou E, Yiallouros P, Koutrakis P, 2020, Science of the Total Environment 714:136693",
+        "url": "https://cao.cyi.ac.cy/wp-content/uploads/Achilleos.pdf",
+        "read": "twice"
+      },
+      {
+        "finding": [
+          "At the background station of Ayia Marina Xyliatou, desert dust added on average 8.0 µg/m³ to PM10 in 2015 to 2023. The authors write that Cyprus is the EU country most affected by natural desert dust. This study is based mainly on ground measurements.",
+          "Στον σταθμό υποβάθρου της Αγίας Μαρίνας Ξυλιάτου, η σκόνη από την έρημο πρόσθετε κατά μέσο όρο 8,0 µg/m³ στα PM10 την περίοδο 2015 έως 2023. Οι συγγραφείς γράφουν ότι η Κύπρος είναι η χώρα της ΕΕ που επηρεάζεται περισσότερο από τη φυσική σκόνη της ερήμου. Η μελέτη βασίζεται κυρίως σε μετρήσεις εδάφους."
+        ],
+        "citation": "Bimenyimana E, Sciare J, Pikridas M, Oikonomou K, Iakovides M, Vasiliadou E, Savvides C, Mihalopoulos N, 2026, Atmospheric Chemistry and Physics 26:1605-1622",
+        "url": "https://acp.copernicus.org/articles/26/1605/2026/acp-26-1605-2026.html",
+        "read": "twice"
+      }
+    ]
+  },
+  "rejected": [
+    {
+      "what": "PM2.5 premature deaths in Cyprus, 2022",
+      "notes": "693 (and 39% fewer than in 2005), read on the EEA Cyprus country page and confirmed through news reports",
+      "mine": "The EEA page prints 693 in a passage that speaks of premature deaths in the EU-27 and gives no number labelled as Cyprus. The only pages that say Cyprus are news reports, which are not allowed for health numbers.",
+      "url": "https://www.eea.europa.eu/en/europe-environment-2025/countries/cyprus/health-impacts-of-air-pollution"
+    },
+    {
+      "what": "Vasilikos power station installed capacity",
+      "notes": "868 MW (390 + 38 + 440)",
+      "mine": "The EAC pages print the rows 390 MW, 38 MW and 440 MW and the overall total 1478 MW, but never print 868. It is a sum, so mw is left out for Vasilikos; the unit sizes are in the units text.",
+      "url": "https://www.eac.com.cy/en/generation/power-plant-capacity/"
+    },
+    {
+      "what": "Share of desert dust in PM10 at Ayia Marina Xyliatou",
+      "notes": "42% of PM10 mass",
+      "mine": "The paper gives 42% in section 3.2.2 and 33.5% for the 2015 to 2023 average in section 3.3.1, so the percentage is left out.",
+      "url": "https://acp.copernicus.org/articles/26/1605/2026/acp-26-1605-2026.html"
+    },
+    {
+      "what": "Lower limit of the 2023 PM2.5 deaths interval on the EEA country facts page",
+      "notes": "467 on the EEA web page, 468 in the ETC HE report",
+      "mine": "Same two readings: 467 on the web page, 468 in Table A4.1 of the report. The file uses the report value 468.",
+      "url": "https://www.eea.europa.eu/en/topics/in-depth/air-pollution/air-pollution-country-fact-sheets-2025/quick-country-facts"
+    }
+  ],
+  "notChecked": [
+    "TSOC installed renewable capacity dated 23 September 2026 (PV 1037.95 MW, wind 167.1 MW, biomass 12.4 MW): the copy of the page served to me was dated 28 September 2023 and showed wind 155.1, PV 522.6, biomass 12.4, so the 2026 values stay read once.",
+    "Power station coordinates: taken from the notes (Global Energy Monitor wiki, secondary); gem.wiki and Wikipedia were not re-opened.",
+    "CO2 by power station for 2021 (Vasilikos 1,894,022 t, Dhekelia 1,153,120 t, Moni 30,546 t): left out because the energy note doubts the column mapping. My own reading of the 2023 English report found the same three totals under the headers Vasilikos, Dhekelia, Moni, but the table text is garbled and should be checked by eye.",
+    "Rey-Pommier et al. 2025: the comparison of northern and southern power plants and the kg/h emission figures in the notes could not be confirmed, because the page text I received stopped before that section.",
+    "Agreement of station coordinates with Vrekoussis et al. 2022, Table 1: not re-checked.",
+    "Unit of the EEA intensity file: the file itself does not print a unit; g CO2e/kWh comes from the notes (title of the EEA indicator).",
+    "Sigmalive and Politis news items, Statista, the Sciare 2018 statement and the 238 deaths headline: not re-opened and not used (secondary sources for health numbers).",
+    "Eurostat values through the DBnomics mirror, CERA capacity tables, curtailment reports, benzene and PM tables, and the satellite layer details in the notes: not re-opened and not used, because the schema has no place for them.",
+    "EGU23-2937 abstract and the DLR news item on the Limassol campaign: not re-opened and not included."
+  ]
+}

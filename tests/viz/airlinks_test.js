@@ -1,0 +1,45 @@
+// Air, energy and health: the model. Run: node tests/viz/airlinks_test.js
+'use strict';
+const path = require('path'), fs = require('fs');
+const D = require(path.join(__dirname, '../../public/site/viz/airlinks-data.js'));
+let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; console.log('FAIL: ' + n); } };
+const pairOk = (p) => Array.isArray(p) && p.length === 2 && p.every((s) => typeof s === 'string' && s.length > 0 && !/[«»]/.test(s));
+const real = JSON.parse(fs.readFileSync(path.join(__dirname, '../../fieldwork/airlinks.json'), 'utf8'));
+const pw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../fieldwork/power.json'), 'utf8'));
+const m = D.build(real, pw);
+ok(m.available && m.layers.length === 4 && m.layers.map((l) => l.id).join() === 'people,air,power,health', 'four layers, bottom to top');
+ok(m.layers.every((l) => D.KIND[l.kind] && pairOk(l.n) && pairOk(l.d)), 'every layer has a kind and English and Greek words');
+ok(m.notYet.length === 2 && m.notYet.every((l) => pairOk(l.n) && pairOk(l.d)), 'layers not connected yet are listed, not drawn');
+ok(m.stations.length === 15 && m.stations.every((s) => s.lat > 34.5 && s.lat < 35.8 && s.lng > 32.2 && s.lng < 34.7), 'fifteen air stations, all inside the island frame');
+ok(m.stations.map((s) => s.name[0]).join() === m.stations.map((s) => s.name[0]).sort((a, b) => a.localeCompare(b)).join(), 'stations are in alphabetical order, never ranked');
+ok(m.power.length === 3 && m.power.every((s) => s.co2 && s.co2.year === 2024 && s.co2.t > 0), 'three power stations with their 2024 CO2');
+ok(m.power.find((s) => s.id === 'vasilikos').mw === null && m.power.find((s) => s.id === 'dhekelia').mw === 460, 'Vasilikos has no printed MW and is not given one');
+ok(m.power.every((s) => s.secondary), 'power-station positions are flagged as from a secondary source');
+ok(m.people.list.length === 5 && m.people.list.reduce((a, d) => a + d.residents, 0) === m.people.total && m.people.total === 923381, 'the five districts add up to the published census total');
+ok(m.months.length === 20 && m.months[0].ym === '2025-01' && m.months[19].ym === '2026-08', 'twenty reported months; the unreported month is not drawn as zero');
+ok(m.months.every((x) => x.share != null && x.share > 0 && x.share < 1), 'every month has a renewable share between 0 and 1');
+const aug = m.months[19], hand = (aug.values.RA420 + aug.values.RA300 + aug.values.CF_R) / aug.total;
+ok(Math.abs(aug.share - hand) < 1e-12 && aug.total > 0, 'share is solar + wind + bioenergy divided by the total, by hand');
+ok(Math.abs(m.months.reduce((a, x) => a + Object.values(x.values).reduce((b, v) => b + v, 0) - x.total, 0)) < 0.5, 'the four fuels add up to the reported total for each month');
+ok(m.health.rows.map((r) => r.id).join() === 'pm25,no2,o3' && m.health.rows[0].deaths === 612 && m.health.rows[0].lo === 468 && m.health.rows[0].hi === 682 && m.health.rows.every((r) => r.year === 2023), 'health rows keep the EEA 2023 figures with their ranges');
+ok(!('sum' in m.health) && !('total' in m.health) && pairOk(m.health.overlapNote), 'the three estimates are never added together');
+ok(pairOk(m.health.noDistrict) && /district/i.test(m.health.noDistrict[0]), 'the refusal to give a number per district is part of the model');
+ok(m.references.length >= 12 && m.references.every((r) => /^https:\/\//.test(r.url) && r.name && r.licence), 'every reference is a real https link with a name and a licence line');
+ok(m.references[0].id === 'eurostat-nrg-cb-pem' && /doi\.org/.test(m.references[0].url), 'the electricity layer cites its Eurostat catalogue entry');
+ok(new Set(m.references.map((r) => r.id)).size === m.references.length, 'no reference appears twice');
+ok(D.safeUrl('javascript:alert(1)') === null && D.safeUrl('http://x.test') === null && D.safeUrl('https://x.test/a') === 'https://x.test/a', 'only https links are kept');
+ok(m.references.every((r) => D.USES[r.use]), 'every reference says which part of the page it stands behind');
+// replay
+const dur = D.duration(m);
+ok(dur === 19 * D.STEP + D.HOLD && D.at(m, 0).index === 0 && !D.at(m, 0).done, 'the replay starts on the first month');
+ok(D.at(m, D.STEP).index === 1 && D.at(m, -50).index === 0, 'one month per step; a negative time stays on the first month');
+ok(D.at(m, 19 * D.STEP).index === 19 && !D.at(m, 19 * D.STEP).done && D.at(m, dur).done && D.at(m, dur * 5).index === 19, 'the last month is held, then the replay is done');
+ok(JSON.stringify(D.at(m, 4321)) === JSON.stringify(D.at(m, 4321)), 'the same time gives the same picture');
+// thin and broken input
+const none = D.build(null, null); ok(!none.available && pairOk(none.empty) && none.layers.length === 0, 'no data: an honest empty state');
+const nop = D.build(real, null); ok(nop.available && nop.months.length === 0 && D.at(nop, 100).index === -1 && D.duration(nop) === 0, 'no electricity file: the page still builds and the replay is empty');
+const gap = D.months({ series: [{ code: 'TOTAL', points: [['2026-01-01', 100], ['2026-02-01', null]] }, { code: 'O4000XBIO', points: [['2026-01-01', 70]] }, { code: 'RA420', points: [['2026-01-01', 20]] }, { code: 'RA300', points: [['2026-01-01', 5]] }] });
+ok(gap.length === 1 && gap[0].share === null && gap[0].renewable === null, 'a month with a fuel missing has no share, not a wrong one');
+ok(D.monthText('2026-08')[0] === 'Aug 2026' && D.monthText('2026-08')[1] === 'Αυγ 2026' && D.monthText('x')[0] === 'x', 'month names in both languages');
+ok(!/[«»]/.test(fs.readFileSync(path.join(__dirname, '../../public/site/viz/airlinks-data.js'), 'utf8')), 'no guillemets in the model');
+console.log('airlinks: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
