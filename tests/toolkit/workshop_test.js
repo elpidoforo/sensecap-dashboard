@@ -125,7 +125,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         await p.goto(BASE + '/#/home'); await p.waitForSelector('.hm3-t');
         ok(await p.locator('.hm3-sec').count() === 3 && await p.locator('.hm3-sec.sec-view .hm3-t').count() === 6 && await p.locator('.hm3-sec.sec-predict .hm3-t').count() >= 4, name + ': the home page shows View, Analyze and Predict with their tools');
         ok(await p.locator('.hm3-build a.hm3-btn').getAttribute('href') === '#/workshop', name + ': the home page leads to the workshop');
-        ok(await p.evaluate(() => [...document.querySelectorAll('.nm-side-h')].map((e) => e.className.replace('nm-side-h', '').trim()).join(',')) === 'sec-view,sec-analyze,sec-predict,sec-build,sec-class', name + ': the menu has the same sections');
+        ok(await p.evaluate(() => [...document.querySelectorAll('.nm-area')].map((e) => e.getAttribute('data-area')).join(',')) === 'data,results,experiments,class', name + ': the menu has the three areas, then Classroom');
         ok(await p.evaluate(() => { const ids = [...document.querySelectorAll('.nm-side-a')].map((a) => a.getAttribute('href')); return new Set(ids).size === ids.length && ids.includes('#/workshop') && ids.includes('#/layers') && ids.includes('#/forecast'); }), name + ': every page is in the menu once');
       }
       ok(errs.length === 0, name + ': no script errors (' + errs.slice(0, 2).join(' | ') + ')');

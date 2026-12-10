@@ -412,12 +412,37 @@
   /* The main tools of each group: the same picks lead the home page. Every other page of a group sits behind its "All ... tools" button. */
   const MAIN = { view: ['board', 'layers', 'stack', 'weather'], analyze: ['explore', 'changed', 'vent', 'claims'], build: ['workshop', 'start'], class: ['join', 'schools', 'lessons'] };
   SC.mainTools = (sec) => (MAIN[sec] || []).filter((id) => isReady(id));
-  const menuOpen = new Set(String(store.get('sc.menu.open') || '').split(',').filter(Boolean));
-  function setMenuGroup(sec, on) {
-    if (on) menuOpen.add(sec); else menuOpen.delete(sec);
-    store.set('sc.menu.open', [...menuOpen].join(','));
-    document.querySelectorAll('a.nm-side-a[data-more="' + sec + '"]').forEach((a) => { a.hidden = !on; });
-    const b = document.querySelector('.sm-more[data-sec="' + sec + '"]'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  /* The side menu has three areas, as the people who use it think of them: Data (the layers and where they come from), Results (ready, checked fields)
+     and Experiments (the student workshop, where young researchers combine fields into their own files). Classroom and the teacher area follow, quietly.
+     Each area has headings; each heading lists page ids of the MENU above. One area is open at a time. A page of the MENU that is in no list lands in the last
+     heading of Data ("More data pages"), so no page is ever lost from the menu. */
+  const AREAS = [
+    { id: 'data', h: ['Data', 'Δεδομένα'], sub: ['Layers and sources', 'Στρώματα και πηγές'], groups: [
+      [['Layers', 'Στρώματα'], ['layers', 'stack', 'city', 'vortex', 'wall', 'flow', 'journey']],
+      [['Weather and water', 'Καιρός και νερό'], ['weather', 'drought']],
+      [['Movement and signals', 'Κίνηση και σήματα'], ['vehicles', 'aircraft', 'signals']],
+      [['Sources and checks', 'Πηγές και έλεγχοι'], ['fieldwork', 'archive', 'feeds', 'pack', 'health', 'gates', 'checkrun', 'crew']]] },
+    { id: 'results', h: ['Results', 'Αποτελέσματα'], sub: ['Checked and ready', 'Ελεγμένα και έτοιμα'], groups: [
+      [['Today', 'Σήμερα'], ['board', 'brief', 'live', 'changed', 'warnings', 'alerts', 'radar', 'watch']],
+      [['How things connect', 'Πώς συνδέονται'], ['airlinks', 'districts', 'bubbles', 'school360', 'timemachine']],
+      [['Compare and check', 'Σύγκριση και έλεγχος'], ['versus', 'beforeafter', 'claims', 'askmap', 'vent']],
+      [['Looking ahead', 'Προς τα εμπρός'], ['forecast', 'whatif']],
+      [['Reports and review', 'Αναφορές και αξιολόγηση'], ['reports', 'research', 'council', 'mirror']]] },
+    { id: 'experiments', h: ['Experiments', 'Πειράματα'], sub: ['Student workshop', 'Εργαστήρι μαθητών'], groups: [
+      [['Start', 'Έναρξη'], ['workshop', 'start', 'studio']],
+      [['My work', 'Η δουλειά μου'], ['notebook', 'projects', 'submitted', 'desk']],
+      [['Try ideas', 'Δοκίμασε ιδέες'], ['explore', 'experiment']]] },
+    { id: 'class', h: ['Classroom', 'Τάξη'], sub: ['Lessons and guides', 'Μαθήματα και οδηγοί'], groups: [[null, ['join', 'schools', 'lessons', 'lessonbuilder', 'guides', 'methods', 'library', 'helpers']]] },
+    { id: 'over', h: ['Teacher area', 'Χώρος εκπαιδευτικού'], sub: ['Approvals and settings', 'Εγκρίσεις και ρυθμίσεις'], teacher: true, groups: [[null, ['approvals', 'opsmap', 'league', 'settings']]] },
+  ];
+  SC.areas = () => AREAS.map((a) => ({ id: a.id, name: SC.t(a.h[0], a.h[1]), groups: a.groups.map((g) => ({ name: g[0] ? SC.t(g[0][0], g[0][1]) : '', ids: g[1].slice() })) }));
+  const menuItem = {}; MENU.forEach((g) => g.items.forEach((it) => { menuItem[it[0]] = it; }));
+  let menuArea = String(store.get('sc.menu.area') || '');
+  function setMenuGroup(area, on) {   // open one area (closing the others) or close it; the pages stay in the document, hidden, so the search and the guide still find them
+    menuArea = on ? area : (menuArea === area ? '' : menuArea);
+    store.set('sc.menu.area', menuArea);
+    document.querySelectorAll('[data-more]').forEach((e) => { e.hidden = e.getAttribute('data-more') !== menuArea; });
+    document.querySelectorAll('.nm-area').forEach((b) => b.setAttribute('aria-expanded', b.getAttribute('data-area') === menuArea ? 'true' : 'false'));
   }
   // for the guide: make a menu link visible before pointing at it
   SC.revealMenu = (id) => { const a = document.querySelector('a.nm-side-a[data-id="' + String(id).replace(/[^a-z0-9_-]/gi, '') + '"]'); if (a && a.hidden && a.dataset.more) setMenuGroup(a.dataset.more, true); };
@@ -433,26 +458,29 @@
       SC.el('div', { class: 'sm-brief' + (tourOn ? ' on' : ''), id: 'tour-card', role: 'switch', 'aria-checked': tourOn ? 'true' : 'false', tabindex: 0, onclick: toggleTour, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTour(); } } },
         SC.el('div', null, SC.el('b', null, SC.t('Tour mode', 'Λειτουργία ξενάγησης')), SC.el('small', null, SC.t('A ' + steps.length + '-step route', 'Διαδρομή ' + steps.length + ' βημάτων'))), SC.el('i')));
     const nav = SC.el('nav', { 'aria-label': SC.t('Pages', 'Σελίδες') });
-    MENU.forEach((g) => {
-      if (g.teacher && !isTeacher()) return;
-      const items = g.items.filter((it) => showable(it[0]));
-      if (!items.length) return;
-      if (g.h) nav.append(SC.el('div', { class: 'nm-side-h' + (g.sec ? ' sec-' + g.sec : '') }, SC.t(g.h[0], g.h[1])));
-      /* A group shows its main tools; the others wait behind one "All ... tools" button. They stay in the page (hidden), so the guide and the search still find them. */
-      const main = MAIN[g.sec], lead = main ? main.map((id) => items.find((it) => it[0] === id)).filter(Boolean) : items;
-      const rest = main ? items.filter((it) => lead.indexOf(it) < 0) : [];
-      const open = rest.length && (menuOpen.has(g.sec) || rest.some((it) => it[0] === active));
-      const link = ([id, ic, en, el], more) => { if (id === 'join' && SC.account) { en = 'My account'; el = 'Ο λογαριασμός μου'; } return SC.el('a', { class: 'nm-side-a' + (id === active ? ' on' : ''), href: id === 'home' ? '#/' : '#/' + id, 'data-id': id, 'data-more': more ? g.sec : null, hidden: more && !open ? '' : null, 'aria-current': id === active ? 'page' : null }, SC.icon(ic), SC.el('span', null, SC.t(en, el))); };
-      lead.forEach((it) => nav.append(link(it, false)));
-      if (rest.length) {
-        const name = SC.t(g.h[0], g.h[1]);
-        const b = SC.el('button', { class: 'sm-more', type: 'button', 'data-sec': g.sec, 'aria-expanded': open ? 'true' : 'false', onclick: () => setMenuGroup(g.sec, b.getAttribute('aria-expanded') !== 'true') },
-          SC.el('span', null, SC.t('All ' + name + ' tools', 'Όλα τα εργαλεία: ' + name)), SC.el('i', null, String(lead.length + rest.length)));
-        nav.append(b);
-        rest.forEach((it) => nav.append(link(it, true)));
-      }
+    const link = (id, area) => {
+      const it = menuItem[id]; if (!it || !showable(id)) return null;
+      let [, ic, en, el] = it; if (id === 'join' && SC.account) { en = 'My account'; el = 'Ο λογαριασμός μου'; }
+      return SC.el('a', { class: 'nm-side-a' + (id === active ? ' on' : ''), href: '#/' + id, 'data-id': id, 'data-more': area, hidden: '', 'aria-current': id === active ? 'page' : null }, SC.icon(ic), SC.el('span', null, SC.t(en, el)));
+    };
+    ['home', 'about'].forEach((id) => { const it = menuItem[id]; if (it && showable(id)) nav.append(SC.el('a', { class: 'nm-side-a' + (id === active ? ' on' : ''), href: id === 'home' ? '#/' : '#/' + id, 'data-id': id, 'aria-current': id === active ? 'page' : null }, SC.icon(it[1]), SC.el('span', null, SC.t(it[2], it[3])))); });
+    const placed = new Set(); AREAS.forEach((a) => a.groups.forEach((g) => g[1].forEach((id) => placed.add(id))));
+    const stray = []; MENU.forEach((g) => g.items.forEach((it) => { if (!placed.has(it[0]) && it[0] !== 'home' && it[0] !== 'about' && it[0] !== 'sitemap') stray.push(it[0]); }));
+    AREAS.forEach((ar) => {
+      if (ar.teacher && !isTeacher()) return;
+      const groups = ar.groups.map((g) => [g[0], g[1].concat(ar.id === 'data' && g === ar.groups[ar.groups.length - 1] ? stray : [])]);
+      const built = groups.map((g) => [g[0], g[1].map((id) => link(id, ar.id)).filter(Boolean)]).filter((g) => g[1].length);
+      if (!built.length) return;
+      if (built.some((g) => g[1].some((a) => a.getAttribute('data-id') === active)) && menuArea !== ar.id) menuArea = ar.id;   // the page you are on keeps its area open
+      nav.append(SC.el('button', { class: 'nm-area area-' + ar.id, type: 'button', 'data-area': ar.id, 'aria-expanded': 'false', onclick: () => setMenuGroup(ar.id, menuArea !== ar.id) },
+        SC.el('i', { class: 'nm-area-dot' }), SC.el('span', null, SC.el('b', null, SC.t(ar.h[0], ar.h[1])), SC.el('small', null, SC.t(ar.sub[0], ar.sub[1]))), SC.el('em', { 'aria-hidden': 'true' })));
+      built.forEach((g, i) => {
+        if (g[0]) nav.append(SC.el('div', { class: 'nm-side-h area-' + ar.id, 'data-more': ar.id, hidden: '' }, SC.t(g[0][0], g[0][1])));
+        g[1].forEach((a) => nav.append(a));
+      });
     });
     side.append(nav);
+    setMenuGroup(menuArea, !!menuArea);
     if (isReady('sitemap')) side.append(SC.el('a', { class: 'sm-all', href: '#/sitemap' }, SC.t('Every page (site map)', 'Κάθε σελίδα (χάρτης ιστοτόπου)')));
     side.append(SC.el('a', { class: 'sm-ask' + (active === 'ask' ? ' on' : ''), href: '#/ask', 'data-id': 'ask-link' }, SC.icon('sparkle'), SC.el('span', null, SC.t('Ask Kleanthis', 'Ρώτα τον Κλεάνθη'), SC.el('small', null, SC.t('opens full screen', 'ανοίγει σε πλήρη οθόνη')))));
     const A = SC.me || SC.account;

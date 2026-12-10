@@ -497,3 +497,22 @@ select.nm-input { appearance: none; }
 .sm-all { display: block; margin: 10px 12px 4px; padding-top: 10px; border-top: 1px solid var(--nm-side-line); color: var(--nm-copper-2); font: 600 12.6px/1.3 var(--nm-font); text-decoration: none; }
 .sm-all:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .sm-more i::after { transition: none; } }
+
+/* the three areas of the side menu: Data, Results, Experiments (then Classroom and the teacher area) */
+:root { --area-data: #4CCBEA; --area-results: #E07F3F; --area-experiments: #5EE0A8; --area-class: #B79CFF; --area-over: #8CA0B8; }
+.nm-area { display: flex; align-items: center; gap: 12px; width: 100%; margin: 6px 0 2px; padding: 9px 10px; border: 1px solid transparent; border-radius: 14px; background: none; color: var(--nm-side-ink); font: 400 13.6px/1.25 var(--nm-font); text-align: left; cursor: pointer; }
+.nm-area:hover { background: var(--nm-side-hover); }
+.nm-area[aria-expanded="true"] { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); }
+.nm-area:focus-visible { outline: 2px solid var(--nm-cyan); outline-offset: 2px; }
+.nm-area b { display: block; color: #fff; font-weight: 600; font-size: 14.5px; }
+.nm-area small { display: block; color: var(--nm-side-head); font-size: 12px; }
+.nm-area span { flex: 1; min-width: 0; }
+.nm-area-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--area-data); }
+.nm-area.area-results .nm-area-dot { background: var(--area-results); } .nm-area.area-experiments .nm-area-dot { background: var(--area-experiments); }
+.nm-area.area-class .nm-area-dot { background: var(--area-class); } .nm-area.area-over .nm-area-dot { background: var(--area-over); }
+.nm-area em { flex: none; width: 8px; height: 8px; border-right: 2px solid var(--nm-side-head); border-bottom: 2px solid var(--nm-side-head); transform: rotate(-45deg); transition: transform .15s; }
+.nm-area[aria-expanded="true"] em { transform: rotate(45deg); }
+.nm-side-h[data-more] { margin: 12px 10px 3px 30px; }
+.nm-side-a[data-more] { margin-left: 18px; }
+.nm-side-a[data-more][hidden], .nm-side-h[data-more][hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .nm-area em { transition: none; } }
