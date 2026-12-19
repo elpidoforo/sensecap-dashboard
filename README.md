@@ -621,3 +621,7 @@ Rules that matter:
 - A "full day" needs every hour of daylight; a hole in daylight (not at night) rejects the day. Night is told apart by the sun's elevation, so both 0 and null at night work.
 - Open-Meteo's free API is for non-commercial use. Educational use is fine; ads, subscriptions or selling anything need a paid plan.
 - Tests: a maintainer can read the reconstructed answers in tests/sat-sun/fixtures/*.json (they are NOT recordings). After the first real run, replace them with a recorded answer.
+
+## Open data feed for other websites
+
+`GET /api/feed` lists the published datasets (title in English and Greek, licence, attribution, source, date retrieved, size, address). `GET /api/feed/<id>` returns one dataset exactly as the file in `fieldwork/`. Read only (GET, HEAD, OPTIONS), open to any website (CORS), cached for five minutes. Only the public fieldwork files are offered: no sensor, school, student or account data. A website that shows this data must show each dataset's attribution and licence, and must not present estimates as measurements. Code: `feed.js`; tests: `node tests/feed/feed_test.js`.

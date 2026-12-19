@@ -1312,6 +1312,7 @@ const botData = {
 const contextStore = require('./context').createContext({ root: __dirname, log: (m) => console.error(m) });
 // The data stack (stackdata.js): /api/stack/<id>, one small map-ready answer per dataset. It fetches nothing itself: every answer comes from what the
 // modules above already hold or from a frozen copy in the repo. Vehicles only ever through trailsFor('public').
+const dataFeed = require('./feed').create();
 const stackData = require('./stackdata').createStackData({ root: __dirname, demo: DEMO, mock: MOCK, priv, trailsFor, devices: () => rawDevices(), cityBuildings, gtfs: () => gtfs, eea: () => eea, satellite: () => satellite, context: contextStore, cydom, metar, log: (m) => console.error(m) });
 
 function startApp() {
@@ -1704,6 +1705,7 @@ const server = http.createServer(async (req, res) => {
     }
     const to = redirectFor(url);
     if (to) { res.writeHead(302, { Location: to, 'Cache-Control': 'no-store' }); return res.end(); }
+    if (await dataFeed.handle(req, res, url)) return;   // /api/feed and /api/feed/<id>: open data for other websites, read only, CORS open
     const fieldwork = /^\/api\/fieldwork\/(reservoir|weather|coast|crossings|census|ev|power|airlinks|flood|drought|aeronet|gases|verifiedno2|arakapas|seaarrivals|seanational|seafreight|seabedgrid)$/.exec(url.pathname);
     if (fieldwork) {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
