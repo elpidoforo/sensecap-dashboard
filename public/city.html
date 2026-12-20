@@ -74,10 +74,21 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   #cam { left: 8px; bottom: 8px; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#clock{margin-left:auto;color:var(--warm);font-variant-numeric:tabular-nums}
+#hour{width:100%;accent-color:var(--warm);margin:3px 0}
+#atmos small{display:block;color:#b1c9de;line-height:1.4;font-size:11px}
+#atmos a{color:var(--view)}
+#atmos .ly{padding:4px 0}
+#atmos button{background:#173651;border:1px solid var(--line);border-radius:8px;font-size:12px;padding:5px 10px}
+#switches input[type=range]{width:49px;margin-left:auto}
+#layers.shut #atmos,body[data-view=city] #regional,body[data-view=flying] #regional{display:none}
+#reading{right:12px;top:80px;width:min(250px,90vw);padding:14px;white-space:pre-line;pointer-events:none;border-top:2px solid var(--warm)}
+@media(max-width:760px){#reading{top:105px;font-size:12px}}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Cyprus and its city centres in 3D" data-ael="Η Κύπρος και τα κέντρα των πόλεων σε 3D"></canvas>
+<div class="glass" id="reading" role="status" hidden></div>
 <div id="labels"></div>
 <div id="tip" role="status"></div>
 <div class="glass" id="bar">
@@ -87,6 +98,19 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 </div>
 <div class="glass" id="layers" aria-label="Layers" data-ael="Στρώματα">
   <h2 data-el="Στρώματα">Layers</h2>
+  <section id="atmos">
+    <label class="ly"><input id="day" type="checkbox" checked><b data-el="Φως ημέρας">Daylight</b><output id="clock"></output></label>
+    <input id="hour" type="range" min="0" max="1439" step="1" value="960" aria-label="Lighting time" data-ael="Ώρα φωτισμού">
+    <div class="ly"><button id="cycle" aria-pressed="false" data-el="Κύκλος ημέρας">Play day</button><button id="now" data-el="Τώρα">Now</button></div>
+    <small data-el="Προσομοίωση φωτός · ώρα Κύπρου. Τα δεδομένα μένουν στην ώρα τους.">Light simulation · Cyprus time. Data keeps its own timestamps.</small>
+    <div id="regional">
+      <h3 data-el="Κύπρος · επίλεξε σύμβολο">Cyprus · select a symbol</h3>
+      <div id="switches"></div>
+      <label class="ly"><input type="checkbox" id="sample"><span data-el="Δοκιμή καιρού και πτήσεων">Demo weather & flights</span></label>
+      <small id="sources"></small>
+    </div>
+  </section>
+  <h3 data-el="Κέντρο πόλης">City centre</h3>
   <label class="ly"><input type="checkbox" id="lyB" checked><i style="background:#5f8fc4"></i><span data-el="Κτίρια">Buildings</span></label>
   <label class="ly"><input type="checkbox" id="lyR" checked><i style="background:#3c5f88"></i><span data-el="Δρόμοι">Streets</span></label>
   <label class="ly"><input type="checkbox" id="lyG"><i style="background:#b58cf0"></i><span data-el="Δείξε τα ύψη που δεν είναι καταγεγραμμένα">Show heights that are not recorded</span></label>
@@ -94,7 +118,6 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   <h3 data-el="Έρχονται">Coming next</h3>
   <div class="ly soon"><i style="background:#F7C46B"></i><span data-el="Δρόμοι που μέτρησαν τα αυτοκίνητα αισθητήρων">Streets measured by the sensor cars</span></div>
   <div class="ly soon"><i style="background:#4CCBEA"></i><span data-el="Λεωφορεία με βάση το δρομολόγιο">Buses by timetable</span></div>
-  <div class="ly soon"><i style="background:#B79CFF"></i><span data-el="Ροή ανέμου">Wind flow</span></div>
   <p class="note" data-el="Τα αυτοκίνητα αισθητήρων δεν εμφανίζονται ποτέ ως θέσεις. Θα φαίνεται μόνο τι μέτρησαν σε κάθε δρόμο, με καθυστέρηση.">The sensor cars are never shown as positions. Only what they measured on each street will be shown, delayed.</p>
 </div>
 <div class="glass" id="cam" hidden role="group" aria-label="Camera" data-ael="Κάμερα">
