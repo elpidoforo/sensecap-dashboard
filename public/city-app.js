@@ -4,7 +4,7 @@
   down to its centre: buildings and streets from OpenStreetMap (GET /api/city/<id>, city-buildings.js), in a box of 1.8 km.
   Buildings stand at their recorded height, at their number of floors times 3.2 m, or, when neither is recorded, at 9 m; a layer
   shows which ones are guessed, and the info card says how many of each there are.
-  Drag moves the map, right-drag or two fingers turn it, the wheel or a pinch zooms. Nothing here shows a vehicle or a person.
+  Drag moves the map, right-drag or two fingers turn it, the wheel or a pinch zooms. The island overlays never display sensor cars or people.
   Test hooks: body[data-view] island | flying | city, body[data-city], body[data-buildings], window.__embedReady.
 */
 // Full paths, not the short name 'three': some tablets and older browsers do not apply the page's import map, and then the
@@ -334,7 +334,8 @@ canvas.addEventListener('pointerleave', () => { hoverAt = null; tip.style.displa
 canvas.addEventListener('click', (e) => {   // on the island, a click on a city column flies there
   if (view !== 'island') return;
   mouse.set((e.clientX / canvas.clientWidth) * 2 - 1, -(e.clientY / canvas.clientHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
-  const hit = ray.intersectObjects(pins.children)[0]; if (hit) go(hit.object.userData.city);
+  const hit = ray.intersectObjects(pins.children)[0];
+  if (hit) go(hit.object.userData.city); else pick3();
 });
 const CLS = { major: ['Main road', 'Κεντρικός δρόμος'], minor: ['Local street', 'Τοπικός δρόμος'], walk: ['Pedestrian street or path', 'Πεζόδρομος ή μονοπάτι'], coast: ['Coastline', 'Ακτογραμμή'] };
 function hover() {
@@ -356,6 +357,221 @@ function hover() {
   tip.style.display = 'block'; tip.style.left = Math.min(hoverAt[0] + 14, innerWidth - 270) + 'px'; tip.style.top = (hoverAt[1] + 14) + 'px';
 }
 
+// Island layers use metres like the city camera. The clock only drives illumination.
+const skyLight = scene.children.find(o => o.isHemisphereLight);
+const cyTime = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Nicosia', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+let minute = 0, running = false, follow = true, previous = 0;
+function light() {
+  const hour = minute / 60;
+  const phase = (hour - 6) * Math.PI / 12;
+  const elevation = Math.sin(phase);
+  const day = THREE.MathUtils.smoothstep(elevation, -.17, .45);
+  const dusk = Math.exp(-Math.pow(elevation * 5, 2));
+  $('clock').textContent = String(Math.floor(hour)).padStart(2,'0') + ':' + String(Math.floor(minute % 60)).padStart(2,'0');
+  $('hour').value = Math.floor(minute);
+  sun.position.set(Math.cos(phase), Math.max(.08,elevation), .45);
+  sun.color.set(0xfffaf0).lerp(new THREE.Color(0xff904d), dusk);
+  sun.intensity = day * 2.2;
+  skyLight.intensity = .55 + day * 1.25;
+  scene.background.set(0x040d20).lerp(new THREE.Color(0x81cef1),day).lerp(new THREE.Color(0xe98e72),dusk);
+  sea.material.color.set(0x061831).lerp(new THREE.Color(0x17668b),day).lerp(new THREE.Color(0x634866),dusk);
+  if (!$('day').checked) {
+    sun.position.set(-.6,1.4,.8); sun.color.set(0xffffff); sun.intensity = 1.25;
+    skyLight.intensity = 1; scene.background.set(0x08131f); sea.material.color.set(0x0a2740);
+  }
+}
+function syncClock() {
+  if (!follow) return;
+  const [hh, mm] = cyTime.format(new Date()).split(':').map(Number);
+  minute = hh * 60 + mm; light();
+}
+function play(on) {
+  running = on; follow = false;
+  $('cycle').setAttribute('aria-pressed', String(on));
+  $('cycle').textContent = on ? T('Pause','Παύση') : T('Play day','Κύκλος ημέρας');
+}
+$('hour').oninput = () => { play(false); minute = Number($('hour').value); $('day').checked = true; light(); };
+$('cycle').onclick = () => { $('day').checked = true; play(!running); light(); };
+$('now').onclick = () => { play(false); follow = true; $('day').checked = true; syncClock(); };
+$('day').onchange = () => { if (!$('day').checked) play(false); light(); };
+syncClock(); setInterval(syncClock, 30000);
+
+const layers3 = {};
+const num3 = Number.isFinite;
+const reading = $('reading');
+function clearGroup(g) {
+  g.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+  g.clear();
+}
+function part3(g, geometry, color, x=0, y=0, z=0, alpha=1) {
+  const m = new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:alpha,depthWrite:alpha===1}));
+  m.position.set(x,y,z); m.userData.alpha = alpha; g.add(m); return m;
+}
+function marker(g,p,height,detail) {
+  const m = new THREE.Group();
+  m.position.set(toX(p.lng), height, toZ(p.lat)); m.userData.detail = detail;
+  g.add(m); return m;
+}
+function drawWeather(g, data, key, color) {
+  const field = key === 'wind' ? 'ws' : key;
+  const samples = data.map.wind.filter(p => num3(p.lng) && num3(p.lat) && num3(p[field]) && p.lat>34.2 && p.lat<36 && p.lng>31.8 && p.lng<35);
+  if (!samples.length) throw Error('Missing grid');
+  for (const p of samples) {
+    if (p[field]<=0 || (key==='wind' && !num3(p.wd))) continue;
+    const value = key==='wind' ? p.ws+' m/s · '+T('from ','από ')+p.wd+'°' : key==='rain' ? p.rain+' mm / h' : p.cloud+'%';
+    const m = marker(g,p,key==='wind'?3500:9000, layers3[key].name+' · '+value+'\n'+p.lat.toFixed(2)+'° N · '+p.lng.toFixed(2)+'° E');
+    if (key==='wind') {
+      m.rotation.y = Math.PI - p.wd*Math.PI/180;
+      part3(m,new THREE.BoxGeometry(420,340,5000),color);
+      part3(m,new THREE.ConeGeometry(1250,2500,8),color,0,0,-3000).rotation.x=-Math.PI/2;
+    } else if (key==='cloud') {
+      const cloud = part3(m,new THREE.SphereGeometry(5400,12,8),color,0,0,0,.12+.53*Math.min(1,p.cloud/100));
+      cloud.scale.set(1.3,.32,.88);
+    } else {
+      part3(m,new THREE.CylinderGeometry(5900,5900,300,18),color,0,0,0,.55);
+      const points = [];
+      for(let i=0;i<12+Math.min(40,p.rain*10);i++){
+        const x=10000*(Math.random()-.5), z=10000*(Math.random()-.5), y=-Math.random()*6400;
+        points.push(x,y,z,x,y-1350,z);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+      const drops = new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color,transparent:true}));
+      drops.userData.fall=true; m.add(drops);
+    }
+  }
+  return (data.mock || data.map.mock ? T('Demo','Δοκιμή') : 'Open-Meteo · '+T('model','μοντέλο'))+' · '+g.children.length+'/'+samples.length;
+}
+function drawPlanes(g,data,color) {
+  for (const p of data.points.slice(0,200)) {
+    if (!num3(p.lat)||!num3(p.lng)) continue;
+    const height = p.onGround ? 0 : num3(p.altFt) ? p.altFt*.3048 : 0;
+    const detail = T('Aeroplane','Αεροπλάνο')+' · '+(p.onGround ? T('ground','έδαφος') : num3(p.altFt)?nf(p.altFt)+' ft':T('height unknown','άγνωστο ύψος'))+
+      (num3(p.gs)?' · '+p.gs+' kn':'')+'\n'+T('Rounded position','Στρογγυλεμένη θέση');
+    const m = marker(g,p,Math.max(800,height),detail);
+    if (!num3(p.track)) { part3(m,new THREE.OctahedronGeometry(2300),color); continue; }
+    m.rotation.y = -p.track*Math.PI/180;
+    const box=(w,l,x,z)=>part3(m,new THREE.BoxGeometry(w,650,l),color,x,0,z);
+    box(1050,9000,0,0); box(3800,800,0,3500);
+    for(const side of [-1,1]) box(4600,1300,side*1950,0).rotation.y=-side*.36;
+    part3(m,new THREE.ConeGeometry(540,1600,8),color,0,0,-5100).rotation.x=-Math.PI/2;
+    if(data.demoMotion) m.userData.start=m.position.x;
+  }
+  return (data.mock ? T('Demo','Δοκιμή') : 'adsb.fi · '+T('partial coverage','μερική κάλυψη'))+' · '+g.children.length;
+}
+function drawPorts(g,[arr,freight],color) {
+  for(const port of freight.ports){
+    if (!num3(port.latitude)||!num3(port.longitude)) continue;
+    const lines=[T(port.name,port.nameEl||port.name)];
+    for(const [file,suffix,unit] of [[arr,'|TOTAL',T('arrivals','αφίξεις')],[freight,'|TOTAL|TOTAL',T('thousand tonnes','χιλ. τόνοι')]]){
+      const q=file.coverage.lastTotalByPort[port.code];
+      const v=file.series.find(s=>s.code===port.code+suffix)?.points.find(row=>row[0]===q)?.[1];
+      if(num3(v)) lines.push(q+' · '+nf(v)+' '+unit);
+    }
+    if(lines.length===1) continue;
+    const m=marker(g,{lng:port.longitude,lat:port.latitude},1300,lines.join('\n'));
+    part3(m,new THREE.CylinderGeometry(4200,2800,1850,6),color).scale.z=.54;
+    part3(m,new THREE.BoxGeometry(3400,1800,2300),0xfff4da,-400,1500);
+    part3(m,new THREE.BoxGeometry(950,1000,1200),color,-1300,2800);
+  }
+  if(!g.children.length) throw Error('Missing totals');
+  return T('Approx. ports · quarterly totals only','Λιμάνια κατά προσέγγιση · τριμηνιαία σύνολα');
+}
+
+const demo3 = {mock:true,demoMotion:true,map:{wind:Array.from({length:24},(_,i)=>({
+  lat:34.79+Math.floor(i/6)*.19,lng:32.48+(i%6)*.32,wd:250+i,ws:3+i%5,
+  rain:[7,8,14,15].includes(i)?2.4:0,cloud:i%3===1?73:0
+}))},points:[{lat:35.47,lng:32.65,altFt:31000,track:90,gs:402},{lat:34.44,lng:33.5,altFt:18400,track:90,gs:310}]};
+async function get3(path){
+  const r=await fetch(path,{headers:{accept:'application/json'},signal:AbortSignal.timeout(18000)});
+  if(!r.ok) throw Error('Unavailable');
+  return r.json();
+}
+let weatherRequest;
+function data3(key){
+  if(key==='ports') return Promise.all(['seaarrivals','seafreight'].map(id=>get3('/api/fieldwork/'+id)));
+  if($('sample').checked) return demo3;
+  if(key==='planes') return get3('/api/aircraft');
+  if(!weatherRequest) weatherRequest=get3('/layers/api/live').finally(()=>{weatherRequest=null;});
+  return weatherRequest;
+}
+function opacity3(l){
+  l.group.traverse(o=>{if(o.material) o.material.opacity=(o.userData.alpha??1)*Number(l.slider.value)/100;});
+}
+async function refresh3(key){
+  const l=layers3[key], seq=++l.seq;
+  if(reading.dataset.key===key) reading.hidden=true;
+  clearGroup(l.group); l.note.textContent='';
+  if(!l.check.checked) return;
+  l.note.textContent=T('Loading…','Φόρτωση…');
+  try{
+    const data=await data3(key);
+    if(seq!==l.seq) return;
+    const source=key==='ports'?drawPorts(l.group,data,l.color):key==='planes'?drawPlanes(l.group,data,l.color):drawWeather(l.group,data,key,l.color);
+    l.note.textContent=source+(key==='ports'||data.mock?'':' · '+T('loaded ','λήψη ')+cyTime.format(new Date()));
+    opacity3(l);
+  }catch{
+    if(seq!==l.seq) return;
+    clearGroup(l.group); l.note.textContent=T('Unavailable · toggle to retry','Μη διαθέσιμο · δοκίμασε ξανά');
+  }
+}
+for(const [key,name,color] of [
+  ['rain',T('Rain','Βροχή'),'#59caff'],['cloud',T('Clouds','Σύννεφα'),'#e5efff'],
+  ['wind',T('Wind','Άνεμος'),'#c3a6ff'],['planes',T('Aeroplanes','Αεροπλάνα'),'#ffcb60'],
+  ['ports',T('Ships by port','Πλοία ανά λιμάνι'),'#40edc2']
+]){
+  const check=h('input',{type:'checkbox',id:'map-'+key});
+  const slider=h('input',{type:'range',min:10,max:100,value:95,'aria-label':name+T(' opacity',' αδιαφάνεια')});
+  const group=new THREE.Group(), note=h('small',{'aria-live':'polite'});
+  scene.add(group);
+  layers3[key]={name,color,group,check,slider,note,seq:0};
+  $('switches').append(h('div',{class:'ly'},check,h('i',{style:'background:'+color}),h('label',{for:check.id},name),slider),note);
+  check.onchange=()=>refresh3(key);
+  slider.oninput=()=>opacity3(layers3[key]);
+}
+$('sources').append(T('Weather counts show active grid points. ','Οι αριθμοί δείχνουν ενεργά σημεία καιρού. '),
+  h('a',{href:'https://open-meteo.com/',target:'_blank',rel:'noopener'},'Open-Meteo (CC BY 4.0)'), ' · ',
+  h('a',{href:'https://adsb.fi/',target:'_blank',rel:'noopener'},'adsb.fi'), ' · ',
+  T('Eurostat mar_tf_qm & mar_go_qm_cy · filtered totals, reuse with credit. Eurostat is not responsible for this display.',
+    'Eurostat mar_tf_qm & mar_go_qm_cy · φιλτραρισμένα σύνολα, χρήση με αναφορά. Η Eurostat δεν ευθύνεται για την παρουσίαση.'));
+$('sample').onchange=()=>{
+  for(const key of ['rain','cloud','wind','planes']){
+    if($('sample').checked && ['rain','planes'].includes(key)) layers3[key].check.checked=true;
+    refresh3(key);
+  }
+};
+function poll3(keys){
+  if(document.hidden||view!=='island'||$('sample').checked) return;
+  for(const key of keys) if(layers3[key].check.checked) refresh3(key);
+}
+setInterval(()=>poll3(['planes']),60000);
+setInterval(()=>poll3(['rain','wind','cloud']),600000);
+function pick3(){
+  reading.hidden=true;
+  for(const key of ['planes','ports','wind','rain','cloud']){
+    const l=layers3[key];
+    const hit=ray.intersectObjects(l.group.children,true)[0];
+    if(!hit) continue;
+    let m=hit.object;
+    while(m.parent!==l.group) m=m.parent;
+    reading.dataset.key=key;
+    reading.textContent=m.userData.detail+'\n'+l.note.textContent;
+    reading.hidden=false; return true;
+  }
+  return false;
+}
+function frame3(now){
+  const elapsed=Math.min(100,now-previous); previous=now;
+  if(running){minute=(minute+elapsed*.024)%1440; light();}
+  for(const l of Object.values(layers3)) l.group.visible=view==='island';
+  if(view!=='island'){reading.hidden=true;return;}
+  if(REDUCED) return;
+  for(const cell of layers3.rain.group.children)
+    for(const o of cell.children) if(o.userData.fall) o.position.y=-(now*1.6%1100);
+  for(const m of layers3.planes.group.children)
+    if(m.userData.start!=null) m.position.x=(m.userData.start+now*2+120000)%240000-120000;
+}
+
 /* ---------- the loop ---------- */
 function resize() { const w = canvas.clientWidth || innerWidth, hh = canvas.clientHeight || innerHeight; renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
@@ -372,6 +588,7 @@ function frame(now) {
   pins.visible = alt > 9000;
   city.visible = !!cur && alt < 60000;
   if (now - last > 60) { last = now; hover(); }
+  frame3(now);
   renderer.render(scene, camera); placeLabels();
   if (!window.__embedReady) { window.__embedReady = true; body.dataset.ready = '1'; }
 }
