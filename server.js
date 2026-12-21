@@ -1693,6 +1693,7 @@ const server = http.createServer(async (req, res) => {
     if (reports && (await reports.handle(req, res, url))) return;     // /council/api/reports*: weekly reports
     if (layers && (await layers.handle(req, res, url))) return;       // /layers/api/*: data layers and the master brain
     if (url.pathname === '/app') { res.writeHead(302, { Location: '/app/' }); return res.end(); }
+    if (url.pathname === '/api/public-buses') return await require('./public-buses')(req, res);
     const inApp = url.pathname.startsWith('/app/');
     const openAsset = /^\/cities\/(login\.html|login\.js|cities\.css|logo\.svg)$|^\/teachers\/?$/.test(url.pathname);   // what the class sign-in page needs, and the teachers' way in (it only redirects into the app)
     if (!inApp && !openAsset && !authorised(req)) {
